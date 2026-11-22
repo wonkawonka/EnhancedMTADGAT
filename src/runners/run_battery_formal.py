@@ -286,9 +286,49 @@ def fit_iforest(cfg,bundle,out,meter):
     return forest
 
 
-def smoke(out,device,dataset='LFP',experiments=None):
+def smoke(out,device,dataset='LFP',experiments=None,plan_path=None):
     from src.experiments.battery_smoke import run_smoke
-    return run_smoke(out,device,dataset,experiments)
+    return run_smoke(out,device,dataset,experiments,plan_path=plan_path)
+
+
+def finish_validation_search(out, exports, job, plan_path, meter, gate):
+    """Seal a search cell before calibration or any real test-set scoring."""
+    selection=json.loads((out/'selection.json').read_text())
+    history=json.loads((out/'history.json').read_text())
+    best=float(selection['best'][0])
+    check(np.isfinite(best),'Invalid search selection objective')
+    chosen=next(r for r in history if r['stage']=='main' and r['epoch']==selection['selected_epoch'])
+    check(chosen['validation']==selection['best'],'Search selection/history mismatch')
+    check(best==min(float(r['validation'][0]) for r in history if r['stage']=='main'),
+          'Search checkpoint is not minimum normal validation')
+    check(not any((out/f).exists() for f in ('metrics.json','test_scores.npz','test_native.npy','calibration.npz')),
+          'Search output contaminated with test metrics or calibration')
+    result=dict(dataset=job['dataset'],experiment=job['experiment'],seed=job['config']['seed'],
+                objective='full_normal_validation_Huber_delta1',normal_validation_loss=best,
+                selected_epoch=selection['selected_epoch'],trained_epochs=len(history),
+                evaluation_scope='train_validation_only',test_scored=False,
+                selected_sha256=sha256(out/'selected.pt'))
+    write_json(out/'search_result.json',result)
+    gate.check('search_test_scoring_disabled',True,{'evaluation_scope':'train_validation_only'})
+    gate.require(['formal_plan_approved','source_numerical_evidence','frozen_input_and_config',
+                  'reference_model_compatibility','fresh_initialization_seed','first_batch_main',
+                  'search_test_scoring_disabled'])
+    meter.close()
+    names=('selected.pt','search_result.json','selection.json','history.json','effective_config.json',
+           'protocol_manifest.json','efficiency.json','preflight.json')
+    completion=dict(status='complete',evaluation_scope='train_validation_only',
+                    plan_sha256=sha256(plan_path),
+                    artifacts_sha256={n:sha256(out/n) for n in names})
+    identity=f'{job["dataset"]}_{job["experiment"]}_s{job["config"]["seed"]}'
+    package_cell(out,exports,identity)
+    write_json(out/'complete.json',completion)
+    write_json(out/'status.json',dict(status='complete',evaluation_scope='train_validation_only'))
+    try:package_cell(out,exports,identity,include_groups=['results'])
+    except Exception:
+        (out/'complete.json').unlink(missing_ok=True)
+        raise
+    print(json.dumps(result),flush=True)
+    return 0
 
 
 def main():
@@ -311,11 +351,15 @@ def main():
     torch.backends.cuda.matmul.allow_tf32=False;torch.backends.cudnn.allow_tf32=False;torch.backends.cudnn.benchmark=False
     device=torch.device(args.device)
     if args.smoke:
-        smoke(args.output,device,args.dataset or 'LFP',args.smoke_experiments.split(',') if args.smoke_experiments else None);return
+        smoke(args.output,device,args.dataset or 'LFP',args.smoke_experiments.split(',') if args.smoke_experiments else None,plan_path=args.plan);return
     check(plan['approved'] and plan['runnable'],'Unapproved plan')
     check(args.bundle is not None and args.dataset and args.experiment,'Explicit bundle/dataset/experiment required')
     job=next(j for j in plan['cells'] if j['dataset']==args.dataset and j['experiment']==args.experiment)
     method=job['method'];cfg=job['config'];policy=job['training_policy']
+    evaluation_mode=plan.get('evaluation_mode','full')
+    check(evaluation_mode in ('full','train_validation_only'),'Unknown evaluation mode')
+    if evaluation_mode=='train_validation_only':
+        check(method=='rcr' and job['retrain'],'Validation-only search supports fresh RCR cells only')
     if method=='iforest':device=torch.device('cpu')
     else:check(device.type=='cuda' and torch.cuda.is_available(),'CUDA required for formal neural training')
     out=args.output/args.dataset/args.experiment/f"seed{cfg['seed']}";out.mkdir(parents=True,exist_ok=True)
@@ -382,6 +426,8 @@ def main():
                 checkpoint(out/'selected.pt',model.state_dict())
                 write_json(out/'parent.json',dict(path=str(parent),checkpoint_sha256=sha256(parent/'selected.pt')))
             model.eval()
+            if evaluation_mode=='train_validation_only':
+                return finish_validation_search(out,args.output/'archives',job,args.plan,meter,gate)
             if method=='rcr' and job['retrain']:cal=calibrate(model,cfg,bundle,out,device,meter)
         val,_=score_part(method,model,cfg,bundle,'validation',out,device,meter,cal,center)
         values,labels=score_part(method,model,cfg,bundle,'test',out,device,meter,cal,center)

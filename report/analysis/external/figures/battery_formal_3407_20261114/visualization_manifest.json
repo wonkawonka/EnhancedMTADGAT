@@ -1,0 +1,268 @@
+{
+  "seed": 3407,
+  "cells": [
+    {
+      "dataset": "Brand1",
+      "method": "Anomaly_Transformer",
+      "source": "runs/kaggle_downloads/battery_formal_all_20261114/part1/v1_sv369230747/verified_cells/Brand1_Anomaly_Transformer_s3407",
+      "metrics_sha256": "f794c1aca6caca27e423ba64365a030554c6372900c7304dd9e4bf736a8ec440",
+      "test_scores_sha256": "807bec08a4e55c816893ae50bc1696536af218ab602ea6e8c3214edda68e7359"
+    },
+    {
+      "dataset": "Brand1",
+      "method": "DeepSVDD_MLP",
+      "source": "runs/kaggle_downloads/battery_formal_all_20261114/part1/v1_sv369230747/verified_cells/Brand1_DeepSVDD_MLP_s3407",
+      "metrics_sha256": "c7f614750e6d9ead9e117b62e69f8ceef66b60791f604e266c6b8b34684f1ab8",
+      "test_scores_sha256": "310362478c661f515c12a7eab694d9a2e3b72df1a9981b8b81fa9bfe4c07923a"
+    },
+    {
+      "dataset": "Brand1",
+      "method": "R1_full",
+      "source": "runs/kaggle_downloads/battery_formal_all_20261114/part1/v1_sv369230747/verified_cells/Brand1_R1_full_s3407",
+      "metrics_sha256": "91c75f24955819d045929e9986aa45c17ee95f1950077b639cf70151a6790a02",
+      "test_scores_sha256": "03de6f6949d6d4c80e2fa067cc726f1f512a5d3bc7c44b9a023552ea13cbb6c6"
+    },
+    {
+      "dataset": "Brand1",
+      "method": "R5_no_temporal",
+      "source": "runs/kaggle_downloads/battery_formal_all_20261114/part1/v1_sv369230747/verified_cells/Brand1_R5_no_temporal_s3407",
+      "metrics_sha256": "4d68e1bac6d10c706d1b2c55e5c3455e1e185da13c07a0f28a6dd05587a6c634",
+      "test_scores_sha256": "37df3f7a2a9885cbc074e9e1ca56388a79350e29cf936261a928bcb82ca8cc61"
+    },
+    {
+      "dataset": "Brand1",
+      "method": "R6_no_calibration",
+      "source": "runs/kaggle_downloads/battery_formal_all_20261114/part1/v1_sv369230747/verified_cells/Brand1_R6_no_calibration_s3407",
+      "metrics_sha256": "261d4d604f58c1d2c241d08886ea686a4670e86554d9d781f61cc034921c3031",
+      "test_scores_sha256": "d6152768f6ee8750122435f6fd182813eea2c6a381c2acd7234380b4e750fd29"
+    },
+    {
+      "dataset": "LFP",
+      "method": "Anomaly_Transformer",
+      "source": "runs/kaggle_downloads/battery_formal_all_20261114/part1/v1_sv369230747/verified_cells/LFP_Anomaly_Transformer_s3407",
+      "metrics_sha256": "e878f60507d37152a17b0a1fcb0b033dbf68ff43b673de0606e6a5aacec1fb8f",
+      "test_scores_sha256": "5a80d7d32e340d2347da259a20cbb8042215e113da9e95896d4eadd036e2a253"
+    },
+    {
+      "dataset": "LFP",
+      "method": "DeepSVDD_MLP",
+      "source": "runs/kaggle_downloads/battery_formal_all_20261114/part1/v1_sv369230747/verified_cells/LFP_DeepSVDD_MLP_s3407",
+      "metrics_sha256": "e721270b2ef1c0283d441cbe4a0300922d3c55cf20f3611e747d1c99c4b9556f",
+      "test_scores_sha256": "43c383ce41550e8295f325206ddab797b768733b7c07ca1a636f8103b5b8a03f"
+    },
+    {
+      "dataset": "LFP",
+      "method": "IsolationForest",
+      "source": "runs/kaggle_downloads/battery_formal_all_20261114/part1/v1_sv369230747/verified_cells/LFP_IsolationForest_s3407",
+      "metrics_sha256": "ccd41826fd228e6d93601c750fb5d6b123c0b8164f152b9fc15cdd8bec01ad25",
+      "test_scores_sha256": "f83446049aeb59730daad31c4f5180fc7611238c22b7b9249bb69d3b9279e4e3"
+    },
+    {
+      "dataset": "LFP",
+      "method": "MTAD_GAT_ML4ITS",
+      "source": "runs/kaggle_downloads/battery_formal_all_20261114/part1/v1_sv369230747/verified_cells/LFP_MTAD_GAT_ML4ITS_s3407",
+      "metrics_sha256": "76b58ce53391eb8835746f3822f6708e1f4f987c3f75279ec3519cfd92d8f962",
+      "test_scores_sha256": "71e9dcd1df6aca1c8b75e52caad8fddda3583967bb30ac19da353d34de574616"
+    },
+    {
+      "dataset": "LFP",
+      "method": "OmniAnomaly_release_port",
+      "source": "runs/kaggle_downloads/battery_formal_all_20261114/part1/v1_sv369230747/verified_cells/LFP_OmniAnomaly_release_port_s3407",
+      "metrics_sha256": "2e69ccfbd4cd438fa92f0e5ce151b04ceda335686e18c156605ffbae8dbc39ae",
+      "test_scores_sha256": "589fdea717253c35c8fc7d972cb8ef85222a37099a14578990c1f1eb5af85ce5"
+    },
+    {
+      "dataset": "LFP",
+      "method": "R5_no_temporal",
+      "source": "runs/kaggle_downloads/battery_formal_all_20261114/part1/v1_sv369230747/verified_cells/LFP_R5_no_temporal_s3407",
+      "metrics_sha256": "f5d402eb29e40b8bad4ca58f3b4760e0bf20449f9f79bc18072857f7ed71c17c",
+      "test_scores_sha256": "b76ea15b0ff0a310325653e8d3cf301af552bdf307f67afaaa1160ba86c5da2e"
+    },
+    {
+      "dataset": "LFP",
+      "method": "TranAD_release",
+      "source": "runs/kaggle_downloads/battery_formal_all_20261114/part1/v1_sv369230747/verified_cells/LFP_TranAD_release_s3407",
+      "metrics_sha256": "86e11230153b778d8b3a86c174a5d05e9411cb256f16664fa0d3d2b290a83ba7",
+      "test_scores_sha256": "1f93fcff43eeb9a388a15b233f0223b357e86f9a00ea237c156cc94627d4e35b"
+    },
+    {
+      "dataset": "NCM",
+      "method": "MTAD_GAT_ML4ITS",
+      "source": "runs/kaggle_downloads/battery_formal_all_20261114/part1/v1_sv369230747/verified_cells/NCM_MTAD_GAT_ML4ITS_s3407",
+      "metrics_sha256": "643fe9d7e22455b8a0f343d958768029ba7e4743877b69da965e5f5860821729",
+      "test_scores_sha256": "454df1bc34d6616f625304645e646f018fca5680f2b6ee5822c32414e2f05d4f"
+    },
+    {
+      "dataset": "NCM",
+      "method": "OmniAnomaly_release_port",
+      "source": "runs/kaggle_downloads/battery_formal_all_20261114/part1/v1_sv369230747/verified_cells/NCM_OmniAnomaly_release_port_s3407",
+      "metrics_sha256": "be1c3c0d07f2cc17d8770b72cd7ac4b2829e32204fc5266e3358efb23ee4c7f1",
+      "test_scores_sha256": "4dff7dfa8d765765bd779e7cdce1b32abcd1c0397f949e6c8d02ae1acbbba0b3"
+    },
+    {
+      "dataset": "NCM",
+      "method": "R4_no_graph",
+      "source": "runs/kaggle_downloads/battery_formal_all_20261114/part1/v1_sv369230747/verified_cells/NCM_R4_no_graph_s3407",
+      "metrics_sha256": "aa9eefb24a695650d76e5f744a4184207cf4abb95b4adb144244e7aa523b111e",
+      "test_scores_sha256": "5028ceb90731975ac70e9fda74984487412f6672b0ce707e46d4cd89a15e4e17"
+    },
+    {
+      "dataset": "NCM",
+      "method": "TranAD_release",
+      "source": "runs/kaggle_downloads/battery_formal_all_20261114/part1/v1_sv369230747/verified_cells/NCM_TranAD_release_s3407",
+      "metrics_sha256": "2ecd583d1b8bb9e5b2bedcfbdfe1670ad8a24359d81b406a4bf1e9b39ae59be7",
+      "test_scores_sha256": "ae6173e889add396b63b8f33595b04baba9469efd6fa04200a2b8ad2d327f60a"
+    },
+    {
+      "dataset": "Brand1",
+      "method": "DCdetector",
+      "source": "runs/kaggle_downloads/battery_formal_all_20261114/part2/v1_sv369230757/verified_cells/Brand1_DCdetector_s3407",
+      "metrics_sha256": "9aa0116caada12c48f2d89480fa55b76f883cecbb5d619f667d85bf1571c575e",
+      "test_scores_sha256": "9fae3fc3cc01e5589e7ae46ad4c24d2cc2e7b6db4d6944ae72ba439cf7a7fad4"
+    },
+    {
+      "dataset": "Brand1",
+      "method": "IsolationForest",
+      "source": "runs/kaggle_downloads/battery_formal_all_20261114/part2/v1_sv369230757/verified_cells/Brand1_IsolationForest_s3407",
+      "metrics_sha256": "9a952e869ffc692a840814f50a913553b886451055a8a491bbec9fd737ccc905",
+      "test_scores_sha256": "542f0da7c532b7c68731a1a3567e0be4c6aa894a825bdf926e27da941e863a30"
+    },
+    {
+      "dataset": "Brand1",
+      "method": "MTAD_GAT_ML4ITS",
+      "source": "runs/kaggle_downloads/battery_formal_all_20261114/part2/v1_sv369230757/verified_cells/Brand1_MTAD_GAT_ML4ITS_s3407",
+      "metrics_sha256": "b21586f1de6967c7db981a9fa77048abf109bbad5b74b4406c9c6c5388b0797e",
+      "test_scores_sha256": "fdb88cdddd8076fa9d9e0bbcbd7995a813ebe15a7a9a0395d03f1951c3509177"
+    },
+    {
+      "dataset": "Brand1",
+      "method": "OmniAnomaly_release_port",
+      "source": "runs/kaggle_downloads/battery_formal_all_20261114/part2/v1_sv369230757/verified_cells/Brand1_OmniAnomaly_release_port_s3407",
+      "metrics_sha256": "905d5df98e89dac80d519ff03aa483d6da4f87883c20d3cc23deb6ba001d4120",
+      "test_scores_sha256": "70cad8d2c15cb5ba4e5445cfe1f1615245e591ae809c9f8d26e3e7d6b169b811"
+    },
+    {
+      "dataset": "Brand1",
+      "method": "R4_no_graph",
+      "source": "runs/kaggle_downloads/battery_formal_all_20261114/part2/v1_sv369230757/verified_cells/Brand1_R4_no_graph_s3407",
+      "metrics_sha256": "27b8b97b3ddc5a2873324692d54e3daabf2547653b536e4bd97b2c0edf8bc858",
+      "test_scores_sha256": "1674a5d9fdce85232b2d0cc92dd293339c39be928ba400b94c4fc51e75121953"
+    },
+    {
+      "dataset": "Brand1",
+      "method": "TranAD_release",
+      "source": "runs/kaggle_downloads/battery_formal_all_20261114/part2/v1_sv369230757/verified_cells/Brand1_TranAD_release_s3407",
+      "metrics_sha256": "007bbb67f39a2f8c7a19bc7fce78b5eb2e585c27b9fda30db94586b1e502c176",
+      "test_scores_sha256": "180e5c03f9ee923eda617e01be7b256b8f730c82fa4ecd22c660547b7da3a4eb"
+    },
+    {
+      "dataset": "LFP",
+      "method": "DCdetector",
+      "source": "runs/kaggle_downloads/battery_formal_all_20261114/part2/v1_sv369230757/verified_cells/LFP_DCdetector_s3407",
+      "metrics_sha256": "c1b5ff8ba1f5abc70f2c6fb22ecfd1f4d0c889e096c49504af9c3577c4d37b44",
+      "test_scores_sha256": "e6a18cb2f37a624d1f2fd62d9ef621e2238b41fb33a44520861ebb10368f4874"
+    },
+    {
+      "dataset": "LFP",
+      "method": "R1_full",
+      "source": "runs/kaggle_downloads/battery_formal_all_20261114/part2/v1_sv369230757/verified_cells/LFP_R1_full_s3407",
+      "metrics_sha256": "621e1c3b237821183308d836f6c820a5395b7a0c63408249c5b3cc62015e1cf5",
+      "test_scores_sha256": "0d8a5733b2c7400f303c61515945b64f730e93caf94689fbaaad9914f6e5e1b5"
+    },
+    {
+      "dataset": "LFP",
+      "method": "R4_no_graph",
+      "source": "runs/kaggle_downloads/battery_formal_all_20261114/part2/v1_sv369230757/verified_cells/LFP_R4_no_graph_s3407",
+      "metrics_sha256": "14e7d905f23e2769b4289bbec409ccb3c30ec7b2f3ce092a6f43eb48e3fa697e",
+      "test_scores_sha256": "c81785b85ce19c0a9668c88f9c1abadccc486198ffc9bd4eb0ddd58dac906640"
+    },
+    {
+      "dataset": "LFP",
+      "method": "R6_no_calibration",
+      "source": "runs/kaggle_downloads/battery_formal_all_20261114/part2/v1_sv369230757/verified_cells/LFP_R6_no_calibration_s3407",
+      "metrics_sha256": "f76a0720be772b6973423479904b49f6286fcfecf5b06b96a47b43745b6231c8",
+      "test_scores_sha256": "b32d7ee5c0c3bfab13f4c1391887bb6e45557cbb7eade3a029d30d6a3c50ed5a"
+    },
+    {
+      "dataset": "NCM",
+      "method": "Anomaly_Transformer",
+      "source": "runs/kaggle_downloads/battery_formal_all_20261114/part2/v1_sv369230757/verified_cells/NCM_Anomaly_Transformer_s3407",
+      "metrics_sha256": "e2084f780307d5fbde317206ca1148b636c0c3fa719f287c62bda272c6e7c8d2",
+      "test_scores_sha256": "5034c481d177f99f36730b8cf618c6cfd439b5ea72edf511a6351b4998bc4545"
+    },
+    {
+      "dataset": "NCM",
+      "method": "DeepSVDD_MLP",
+      "source": "runs/kaggle_downloads/battery_formal_all_20261114/part2/v1_sv369230757/verified_cells/NCM_DeepSVDD_MLP_s3407",
+      "metrics_sha256": "8d2586c17c9013f33e839442983f9b6fb9144394d55e56991267aa6f74647c5a",
+      "test_scores_sha256": "858f447bdf2121958247f4eb3fb9431c39a3f65835817dc7843d742c60c412ef"
+    },
+    {
+      "dataset": "NCM",
+      "method": "IsolationForest",
+      "source": "runs/kaggle_downloads/battery_formal_all_20261114/part2/v1_sv369230757/verified_cells/NCM_IsolationForest_s3407",
+      "metrics_sha256": "bdf97d8809361ecda722cf72b30694ea2365c443aa3847c658165a3df0dde4a3",
+      "test_scores_sha256": "47127fbc32fe3d0126bde4366f26ccce8fea25cb03f9d43a5e601e8c456c1579"
+    },
+    {
+      "dataset": "NCM",
+      "method": "R1_full",
+      "source": "runs/kaggle_downloads/battery_formal_all_20261114/part2/v1_sv369230757/verified_cells/NCM_R1_full_s3407",
+      "metrics_sha256": "2945bb15ac4e92e10f68c9fbacf0e319610c1502b11b95bc5c0dd372ea6a50e4",
+      "test_scores_sha256": "d131c8832c3fc3dadca39bd055c4e170ab4c1cfab6e3b220a5ac613537a98bdb"
+    },
+    {
+      "dataset": "NCM",
+      "method": "R5_no_temporal",
+      "source": "runs/kaggle_downloads/battery_formal_all_20261114/part2/v1_sv369230757/verified_cells/NCM_R5_no_temporal_s3407",
+      "metrics_sha256": "9a096f67c4de94ed508a2614f17dc589808c639928ea0ed73bd9cd3fb6e6fb34",
+      "test_scores_sha256": "3a62f0df14e3628a2b9d6966d1220d8f654bbaba7b800f16a99bfdd7383c4f2c"
+    },
+    {
+      "dataset": "NCM",
+      "method": "R6_no_calibration",
+      "source": "runs/kaggle_downloads/battery_formal_all_20261114/part2/v1_sv369230757/verified_cells/NCM_R6_no_calibration_s3407",
+      "metrics_sha256": "e44e81a786f1b5a1ccb7670a31cedc493ecb04779760d8e86a53bba86db52454",
+      "test_scores_sha256": "fcb9642d404a4d88724c7019c1d780b7532a8cc6bfff87c5ca60ccf75b7f931e"
+    },
+    {
+      "dataset": "NCM",
+      "method": "DCdetector",
+      "source": "runs/kaggle_downloads/battery_multiseed_20261115/s3407_resume/v1_sv369359921/verified_cells/NCM_DCdetector_s3407",
+      "metrics_sha256": "434aa599ab8a8b3cbcc255823995d78cb0dcac7e706c9e8d0fc2fa9eca1fdfd7",
+      "test_scores_sha256": "525442082e0ec6fda8ac270cc3985d64d224e8398da8294016d06d80953dea9e"
+    }
+  ],
+  "figures": [
+    "01_model_comparison.png",
+    "02_ablation_metrics.png",
+    "03_ablation_roc_pr.png",
+    "04_validation_curves.png",
+    "05_module_effect_intervals.png"
+  ],
+  "missing": [],
+  "scope": "Descriptive single-seed analysis; fixed approved scores and thresholds; no refitting.",
+  "bootstrap": {
+    "path": "runs/internal/rcr_ablation_local_20261114_s3408/paired_bootstrap_s3407.json",
+    "sha256": "c27eb34976a67c49d683e9992c78692e123257e8dcfac10ab126c60ee285b0f1",
+    "settings": {
+      "source": "Kaggle formal seed3407 verified result cells",
+      "seed": 3407,
+      "iterations": 2000,
+      "confidence": 0.95,
+      "resampling": "paired entity clusters with replacement; same sampled clusters for both scores; discard single-class replicates",
+      "contrasts": [
+        "R1_full - R4_no_graph",
+        "R1_full - R6_no_calibration"
+      ],
+      "metrics": [
+        "AP",
+        "AUROC",
+        "F1"
+      ],
+      "threshold": "fixed saved normal-validation P95 per cell",
+      "limitations": "Exploratory percentile intervals conditional on selected weights and fitted threshold; no training or threshold-fit uncertainty; no multiple-comparison correction"
+    }
+  },
+  "generator_sha256": "819503a97ce6b34b687474c594506d5a2d17464b297eb3244f05b0859c4002c3"
+}

@@ -1,0 +1,50 @@
+{
+  "task": "fixed_checkpoint_global_vs_conditional_mean_diagnosis",
+  "approved": true,
+  "authorization": "用户要求继续前述三个数据集三种子诊断",
+  "formal_plan": "configs/external/battery_kaggle_formal_20261112_v1.json",
+  "results_csv": "runs/kaggle_downloads/battery_multiseed_20261115/verified_results.csv",
+  "bundle_root": "runs/external/battery_formal_preparation_20261113_v1/inputs",
+  "datasets": [
+    "NCM",
+    "LFP",
+    "Brand1"
+  ],
+  "seeds": [
+    3407,
+    42,
+    2026
+  ],
+  "window_stride": {
+    "NCM": [
+      32,
+      4
+    ],
+    "LFP": [
+      32,
+      4
+    ],
+    "Brand1": [
+      128,
+      128
+    ]
+  },
+  "batch": 128,
+  "training": false,
+  "checkpoint": "existing original configuration best normal validation",
+  "normalization": "frozen training MinMax",
+  "global_mean": "stored OLS intercept with centered training covariates",
+  "conditional_mean": "stored OLS coefficients",
+  "scores": [
+    "raw",
+    "global_mean",
+    "conditional_mean"
+  ],
+  "aggregation": "original top5% ceil snippet; Brand1 top5% entity",
+  "threshold": "each normal validation P95 linear",
+  "precision": "float32 forward, float64 scoring, TF32 AMP off",
+  "device": "RTX3060 Laptop",
+  "environment_difference": "local torch2.5.1 vs formal2.11; audit numerical and prediction agreement",
+  "output": "runs/analysis/rcr_mean_diagnosis_20261122",
+  "purpose": "posthoc diagnostic only, no test-driven adoption"
+}

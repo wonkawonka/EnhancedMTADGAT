@@ -1,0 +1,72 @@
+{
+  "name": "rcr_condition_threshold_20261122",
+  "approved": true,
+  "authorization": "user 开始测试; operational choices disclosed before launch",
+  "datasets": [
+    "LFP",
+    "NCM",
+    "Brand1"
+  ],
+  "seeds": [
+    3407,
+    42,
+    2026
+  ],
+  "methods": [
+    "T0",
+    "T1",
+    "T2"
+  ],
+  "quantile": 0.95,
+  "alpha": 0.01,
+  "lambdas": [
+    0,
+    0.25,
+    0.5,
+    0.75,
+    1
+  ],
+  "cv_folds": 4,
+  "cv_seed": 3407,
+  "bootstrap": 200,
+  "bootstrap_seed": 3407,
+  "input_root": "runs/external/battery_formal_preparation_20261113_v1/inputs",
+  "receipts": "runs/kaggle_downloads/rcr_robustness_20261122/receipts.json",
+  "output": "runs/internal/rcr_condition_threshold_20261122",
+  "condition_aggregation": "8 original condition_features; equal window mean per snippet; Brand1 equal snippet mean per entity",
+  "fit": "normal validation only; group4 CV for lambda pinball loss; fold-local X StandardScaler, y divided by fold P95; QuantileRegressor alpha=.01 solver highs; positive threshold floor=max(global*1e-6,float64 tiny)",
+  "selection": "T1 fixed alpha; T2 CV lambda, ties prefer smaller lambda; final refit all normal validation",
+  "scoring": "existing raw object scores; score/threshold for new ranking; alarm score>=threshold; no extra threshold retuning",
+  "windows": {
+    "LFP": [
+      32,
+      4
+    ],
+    "NCM": [
+      32,
+      4
+    ],
+    "Brand1": [
+      128,
+      128
+    ]
+  },
+  "bins": "current_mean and soc_mean tertiles from normal validation, fixed for all seeds",
+  "limitations": [
+    "exploratory repeatedly viewed test",
+    "validation used for original backbone early stopping, not independent calibration",
+    "Brand1 only16 normal validation entities",
+    "no conditional coverage guarantee",
+    "seed variation is not split uncertainty"
+  ],
+  "expected": 27,
+  "source_hashes": {
+    "src/models/rcr.py": "2d95b27589daf2ce8483a1c16a0e202d9eb8a40ea2d44d44576e0f1cd0a1ed58",
+    "src/experiments/battery_data.py": "9db8d91e494741cda905ffda63ecf8ea9ad553bc2060970acf87ea4d75177e85"
+  },
+  "bundle_manifests": {
+    "LFP": "7d156e252b1fd47bad9794ef3fbbcd03d38a21d13f07d76214dc45d680c696da",
+    "NCM": "8ab15d6fd45b762252033d3ec6d1682ae0e4a901b6b7ced648df5a0096b7bf08",
+    "Brand1": "d9fcf6a885499f900f7da0ba86c99b5e8ebc83036d904fb822ddcc766484fc40"
+  }
+}

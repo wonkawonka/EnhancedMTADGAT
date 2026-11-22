@@ -1,0 +1,22 @@
+{
+  "task": "posthoc_fixed_checkpoint_mechanism_diagnosis",
+  "dataset": "NCM",
+  "seeds": [
+    3407,
+    42,
+    2026
+  ],
+  "train": false,
+  "fit_calibration": false,
+  "window": 32,
+  "stride": 4,
+  "batch": 128,
+  "precision": "float32_forward_float64_residual_statistics",
+  "data": "frozen formal bundle",
+  "coverage": "full validation and test",
+  "selection": "existing checkpoints only",
+  "threshold": "existing normal validation P95",
+  "device": "RTX3060 Laptop CUDA",
+  "environment_difference": "local torch2.5.1 vs formal2.11; require score/prediction concordance",
+  "output": "runs/analysis/ncm_mechanism_20261122"
+}

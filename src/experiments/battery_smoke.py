@@ -11,12 +11,12 @@ from .battery_data import write_json,check,starts
 from src.models.omni_anomaly_port import TF1Adam,clip_gradients_per_parameter
 
 
-def run_smoke(output,device,dataset='LFP',experiments=None):
+def run_smoke(output,device,dataset='LFP',experiments=None,plan_path=None):
     # All methods, including the full declared batches; no formal fitting or test labels.
     from src.runners.run_battery_formal import source_manifest,seed_all,evaluate,top_mean,object_scores
     from .artifacts import package_cell
     out=Path(output);out.mkdir(parents=True,exist_ok=True)
-    plan_path=ref.ROOT/'configs/external/battery_kaggle_formal_20261112_v1.json'
+    plan_path=Path(plan_path) if plan_path is not None else ref.ROOT/'configs/external/battery_kaggle_formal_20261112_v1.json'
     plan=json.loads(plan_path.read_text());record=dict(status='running',device=str(device),torch=torch.__version__,dataset=dataset,methods={},experiments={})
     record['files']=source_manifest(plan)['files']
     seed_all(3407)
@@ -25,6 +25,7 @@ def run_smoke(output,device,dataset='LFP',experiments=None):
     for job in jobs:
         method=job['method']
         cfg=job['config'];arch=dict(plan['models'][method],window=cfg['window'])
+        seed_all(cfg['seed'])
         arch.update(job.get('architecture_overrides',{}))
         model,compat=ref.build(method,device,arch)
         dtype=torch.float64 if method=='tranad' else torch.float32
