@@ -774,14 +774,14 @@ CVAE 对比同为五响应通道的 A0，三种子平均 AP 从 0.8488 降到 0.
 
 四维 J3 为当前主要候选。它冻结完整 A0 骨干，以七变量全窗重构 MSE 为原始误差，在每个数据集和种子的 20,000 个正常训练窗上，用电流均值、标准差、极差和平均绝对相邻差拟合线性 log-P95 参照。评分后按 Top 5% 聚合到片段，Brand1 再按车辆内 Top 5% 片段聚合。八维 J4 保留为工况输入消融。
 
-两表均为 seed 3407、42、2026 的均值 ± 样本标准差。LFP/NCM 按片段计算，Brand1 按车辆计算。外部模型复用已核验的原生评分，P、R、F1 和 FPR 采用各方法自己的正常验证 P95。每格括号为任务号。加粗表示该表同数据集、同指标的最佳均值，FPR 取低。
+两表均为 seed 3407、42、2026 的均值 ± 样本标准差。LFP/NCM 按片段计算，Brand1 按车辆计算。外部模型复用已核验的原生评分，P、R、F1 和 FPR 采用各方法自己的正常验证 P95。R@5% 为测试集 FPR 不超过 5% 时的最大故障召回率。每个模型和种子按测试正常对象数向下取整确定误报预算，同分对象使用相同判定。LFP、NCM、Brand1 的误报预算分别为 79 个片段、75 个片段和 1 辆车。每格括号为任务号。加粗表示该表同数据集、同指标的最佳均值，FPR 取低。
 
 ### 主要候选对比表
 
 <table>
   <thead>
-    <tr><th rowspan="2">对比模型</th><th colspan="6">LFP</th><th colspan="6">NCM</th><th colspan="6">Brand1</th></tr>
-    <tr><th style="border-left: 2px solid #999;">AP</th><th>AUROC</th><th>P</th><th>R</th><th>F1</th><th>FPR</th><th style="border-left: 2px solid #999;">AP</th><th>AUROC</th><th>P</th><th>R</th><th>F1</th><th>FPR</th><th style="border-left: 2px solid #999;">AP</th><th>AUROC</th><th>P</th><th>R</th><th>F1</th><th>FPR</th></tr>
+    <tr><th rowspan="2">对比模型</th><th colspan="7">LFP</th><th colspan="7">NCM</th><th colspan="7">Brand1</th></tr>
+    <tr><th style="border-left: 2px solid #999;">AP</th><th>AUROC</th><th>P</th><th>R</th><th>R@5%</th><th>F1</th><th>FPR</th><th style="border-left: 2px solid #999;">AP</th><th>AUROC</th><th>P</th><th>R</th><th>R@5%</th><th>F1</th><th>FPR</th><th style="border-left: 2px solid #999;">AP</th><th>AUROC</th><th>P</th><th>R</th><th>R@5%</th><th>F1</th><th>FPR</th></tr>
   </thead>
   <tbody>
     <tr><th scope="row">A0 + 四维条件 P95（J3，主要候选）</th>
@@ -789,18 +789,21 @@ CVAE 对比同为五响应通道的 A0，三种子平均 AP 从 0.8488 降到 0.
       <td>0.8030 ± 0.0718〔rcr-j3-validation-v1〕</td>
       <td><strong>0.9039 ± 0.0185</strong>〔rcr-j3-validation-v1〕</td>
       <td>0.3597 ± 0.0179〔rcr-j3-validation-v1〕</td>
+      <td><strong>0.3713 ± 0.0432</strong>〔rcr-j3-validation-v1〕</td>
       <td>0.5145 ± 0.0207〔rcr-j3-validation-v1〕</td>
       <td><strong>0.0477 ± 0.0084</strong>〔rcr-j3-validation-v1〕</td>
       <td style="border-left: 2px solid #999;"><strong>0.8555 ± 0.0213</strong>〔rcr-j3-validation-v1〕</td>
       <td><strong>0.7988 ± 0.0294</strong>〔rcr-j3-validation-v1〕</td>
       <td>0.9171 ± 0.0051〔rcr-j3-validation-v1〕</td>
       <td><strong>0.5120 ± 0.0454</strong>〔rcr-j3-validation-v1〕</td>
+      <td><strong>0.4907 ± 0.0440</strong>〔rcr-j3-validation-v1〕</td>
       <td><strong>0.6564 ± 0.0378</strong>〔rcr-j3-validation-v1〕</td>
       <td>0.0575 ± 0.0034〔rcr-j3-validation-v1〕</td>
       <td style="border-left: 2px solid #999;">0.8482 ± 0.0128〔rcr-j3-validation-v1〕</td>
       <td>0.7787 ± 0.0305〔rcr-j3-validation-v1〕</td>
       <td>0.8653 ± 0.0758〔rcr-j3-validation-v1〕</td>
       <td><strong>0.6778 ± 0.0192</strong>〔rcr-j3-validation-v1〕</td>
+      <td>0.6333 ± 0.0000〔rcr-j3-validation-v1〕</td>
       <td><strong>0.7584 ± 0.0187</strong>〔rcr-j3-validation-v1〕</td>
       <td>0.0952 ± 0.0660〔rcr-j3-validation-v1〕</td>
     </tr>
@@ -809,18 +812,21 @@ CVAE 对比同为五响应通道的 A0，三种子平均 AP 从 0.8488 降到 0.
       <td>0.7874 ± 0.0563〔K2/S42B/S2026B〕</td>
       <td>0.8914 ± 0.0117〔K2/S42B/S2026B〕</td>
       <td>0.3162 ± 0.0215〔K2/S42B/S2026B〕</td>
+      <td>0.3244 ± 0.0182〔K2/S42B/S2026B〕</td>
       <td>0.4665 ± 0.0226〔K2/S42B/S2026B〕</td>
       <td>0.0484 ± 0.0076〔K2/S42B/S2026B〕</td>
       <td style="border-left: 2px solid #999;">0.8492 ± 0.0217〔K2/S42B/S2026B〕</td>
       <td>0.7911 ± 0.0300〔K2/S42B/S2026B〕</td>
       <td><strong>0.9206 ± 0.0035</strong>〔K2/S42B/S2026B〕</td>
       <td>0.4894 ± 0.0507〔K2/S42B/S2026B〕</td>
+      <td>0.4797 ± 0.0385〔K2/S42B/S2026B〕</td>
       <td>0.6381 ± 0.0433〔K2/S42B/S2026B〕</td>
       <td>0.0524 ± 0.0033〔K2/S42B/S2026B〕</td>
       <td style="border-left: 2px solid #999;"><strong>0.8512 ± 0.0080</strong>〔K1/S42A/S2026A〕</td>
       <td><strong>0.7921 ± 0.0093</strong>〔K1/S42A/S2026A〕</td>
       <td>0.8843 ± 0.0597〔K1/S42A/S2026A〕</td>
       <td>0.6556 ± 0.0192〔K1/S42A/S2026A〕</td>
+      <td><strong>0.6444 ± 0.0192</strong>〔K1/S42A/S2026A〕</td>
       <td>0.7518 ± 0.0100〔K1/S42A/S2026A〕</td>
       <td>0.0762 ± 0.0436〔K1/S42A/S2026A〕</td>
     </tr>
@@ -829,17 +835,20 @@ CVAE 对比同为五响应通道的 A0，三种子平均 AP 从 0.8488 降到 0.
       <td>0.8110 ± 0.0050〔K2/S42B/S2026B〕</td>
       <td>0.8954 ± 0.0076〔K2/S42B/S2026B〕</td>
       <td>0.3293 ± 0.0293〔K2/S42B/S2026B〕</td>
+      <td>0.3360 ± 0.0222〔K2/S42B/S2026B〕</td>
       <td>0.4810 ± 0.0310〔K2/S42B/S2026B〕</td>
       <td>0.0482 ± 0.0057〔K2/S42B/S2026B〕</td>
       <td style="border-left: 2px solid #999;">0.8494 ± 0.0173〔K2/S42B/S2026B〕</td>
       <td>0.7902 ± 0.0253〔K2/S42B/S2026B〕</td>
       <td>0.9202 ± 0.0046〔K2/S42B/S2026B〕</td>
       <td>0.4754 ± 0.0374〔K2/S42B/S2026B〕</td>
+      <td>0.4738 ± 0.0249〔K2/S42B/S2026B〕</td>
       <td>0.6263 ± 0.0311〔K2/S42B/S2026B〕</td>
       <td>0.0515 ± 0.0070〔K2/S42B/S2026B〕</td>
       <td style="border-left: 2px solid #999;">0.8492 ± 0.0098〔K1/S42A/S2026A〕</td>
       <td>0.7902 ± 0.0130〔K1/S42A/S2026A〕</td>
       <td>0.8814 ± 0.0591〔K1/S42A/S2026A〕</td>
+      <td>0.6333 ± 0.0333〔K1/S42A/S2026A〕</td>
       <td>0.6333 ± 0.0333〔K1/S42A/S2026A〕</td>
       <td>0.7354 ± 0.0050〔K1/S42A/S2026A〕</td>
       <td>0.0762 ± 0.0436〔K1/S42A/S2026A〕</td>
@@ -849,18 +858,21 @@ CVAE 对比同为五响应通道的 A0，三种子平均 AP 从 0.8488 降到 0.
       <td>0.6422 ± 0.0140〔K1/S42A/S2026A〕</td>
       <td>0.8413 ± 0.0018〔K1/S42A/S2026A〕</td>
       <td>0.2342 ± 0.0099〔K1/S42A/S2026A〕</td>
+      <td>0.2174 ± 0.0073〔K1/S42A/S2026A〕</td>
       <td>0.3663 ± 0.0121〔K1/S42A/S2026A〕</td>
       <td>0.0553 ± 0.0024〔K1/S42A/S2026A〕</td>
       <td style="border-left: 2px solid #999;">0.7635 ± 0.0123〔K1/S42A/S2026A〕</td>
       <td>0.7208 ± 0.0105〔K1/S42A/S2026A〕</td>
       <td>0.8628 ± 0.0234〔K1/S42A/S2026A〕</td>
       <td>0.1955 ± 0.0251〔K1/S42A/S2026A〕</td>
+      <td>0.2312 ± 0.0324〔K1/S42A/S2026A〕</td>
       <td>0.3184 ± 0.0341〔K1/S42A/S2026A〕</td>
       <td>0.0385 ± 0.0058〔K1/S42A/S2026A〕</td>
       <td style="border-left: 2px solid #999;">0.8210 ± 0.0147〔K2/S42B/S2026B〕</td>
       <td>0.7638 ± 0.0107〔K2/S42B/S2026B〕</td>
       <td><strong>0.9028 ± 0.0293</strong>〔K2/S42B/S2026B〕</td>
       <td>0.5111 ± 0.0770〔K2/S42B/S2026B〕</td>
+      <td>0.4778 ± 0.0509〔K2/S42B/S2026B〕</td>
       <td>0.6503 ± 0.0607〔K2/S42B/S2026B〕</td>
       <td>0.0476 ± 0.0165〔K2/S42B/S2026B〕</td>
     </tr>
@@ -869,18 +881,21 @@ CVAE 对比同为五响应通道的 A0，三种子平均 AP 从 0.8488 降到 0.
       <td>0.7169 ± 0.0241〔K1/S42A/S2026A〕</td>
       <td>0.8483 ± 0.0064〔K1/S42A/S2026A〕</td>
       <td>0.3224 ± 0.0045〔K1/S42A/S2026A〕</td>
+      <td>0.2656 ± 0.0118〔K1/S42A/S2026A〕</td>
       <td>0.4672 ± 0.0057〔K1/S42A/S2026A〕</td>
       <td>0.0721 ± 0.0025〔K1/S42A/S2026A〕</td>
       <td style="border-left: 2px solid #999;">0.8295 ± 0.0032〔K1/S42A/S2026A〕</td>
       <td>0.7658 ± 0.0025〔K1/S42A/S2026A〕</td>
       <td>0.9171 ± 0.0041〔K1/S42A/S2026A〕</td>
       <td>0.4418 ± 0.0027〔K1/S42A/S2026A〕</td>
+      <td>0.4408 ± 0.0029〔K1/S42A/S2026A〕</td>
       <td>0.5964 ± 0.0018〔K1/S42A/S2026A〕</td>
       <td>0.0497 ± 0.0029〔K1/S42A/S2026A〕</td>
       <td style="border-left: 2px solid #999;">0.7791 ± 0.0108〔K2/S42B/S2026B〕</td>
       <td>0.7340 ± 0.0083〔K2/S42B/S2026B〕</td>
       <td>0.8722 ± 0.0048〔K2/S42B/S2026B〕</td>
       <td>0.4556 ± 0.0192〔K2/S42B/S2026B〕</td>
+      <td>0.3778 ± 0.0192〔K2/S42B/S2026B〕</td>
       <td>0.5984 ± 0.0179〔K2/S42B/S2026B〕</td>
       <td>0.0571 ± 0.0000〔K2/S42B/S2026B〕</td>
     </tr>
@@ -889,18 +904,21 @@ CVAE 对比同为五响应通道的 A0，三种子平均 AP 从 0.8488 降到 0.
       <td>0.6777 ± 0.0858〔K1/S42A/S2026A〕</td>
       <td>0.8268 ± 0.0109〔K1/S42A/S2026A〕</td>
       <td>0.2083 ± 0.0445〔K1/S42A/S2026A〕</td>
+      <td>0.1925 ± 0.0205〔K1/S42A/S2026A〕</td>
       <td>0.3313 ± 0.0568〔K1/S42A/S2026A〕</td>
       <td>0.0543 ± 0.0089〔K1/S42A/S2026A〕</td>
       <td style="border-left: 2px solid #999;">0.7713 ± 0.0835〔K2/S42C/S2026B〕</td>
       <td>0.7065 ± 0.0808〔K2/S42C/S2026B〕</td>
       <td>0.8729 ± 0.0562〔K2/S42C/S2026B〕</td>
       <td>0.3078 ± 0.1559〔K2/S42C/S2026B〕</td>
+      <td>0.3134 ± 0.1464〔K2/S42C/S2026B〕</td>
       <td>0.4424 ± 0.1879〔K2/S42C/S2026B〕</td>
       <td>0.0473 ± 0.0070〔K2/S42C/S2026B〕</td>
       <td style="border-left: 2px solid #999;">0.8079 ± 0.0157〔K1/S42A/S2026A〕</td>
       <td>0.7597 ± 0.0148〔K1/S42A/S2026A〕</td>
       <td>0.8783 ± 0.1126〔K1/S42A/S2026A〕</td>
       <td>0.5889 ± 0.1171〔K1/S42A/S2026A〕</td>
+      <td>0.4778 ± 0.0192〔K1/S42A/S2026A〕</td>
       <td>0.6930 ± 0.0515〔K1/S42A/S2026A〕</td>
       <td>0.0857 ± 0.0857〔K1/S42A/S2026A〕</td>
     </tr>
@@ -909,18 +927,21 @@ CVAE 对比同为五响应通道的 A0，三种子平均 AP 从 0.8488 降到 0.
       <td>0.6874 ± 0.0636〔K1/S42A/S2026A〕</td>
       <td>0.8383 ± 0.0180〔K1/S42A/S2026A〕</td>
       <td>0.2305 ± 0.0112〔K1/S42A/S2026A〕</td>
+      <td>0.2199 ± 0.0251〔K1/S42A/S2026A〕</td>
       <td>0.3614 ± 0.0125〔K1/S42A/S2026A〕</td>
       <td>0.0559 ± 0.0094〔K1/S42A/S2026A〕</td>
       <td style="border-left: 2px solid #999;">0.5797 ± 0.0193〔K1/S42A/S2026A〕</td>
       <td>0.5243 ± 0.0238〔K1/S42A/S2026A〕</td>
       <td>0.6222 ± 0.0671〔K1/S42A/S2026A〕</td>
       <td>0.0515 ± 0.0057〔K1/S42A/S2026A〕</td>
+      <td>0.0613 ± 0.0131〔K1/S42A/S2026A〕</td>
       <td>0.0951 ± 0.0105〔K1/S42A/S2026A〕</td>
       <td>0.0389 ± 0.0068〔K1/S42A/S2026A〕</td>
       <td style="border-left: 2px solid #999;">0.4528 ± 0.0573〔K2/S42B/S2026B〕</td>
       <td>0.4133 ± 0.0338〔K2/S42B/S2026B〕</td>
       <td>0.4286 ± 0.5151〔K2/S42B/S2026B〕</td>
       <td>0.0444 ± 0.0385〔K2/S42B/S2026B〕</td>
+      <td>0.0556 ± 0.0694〔K2/S42B/S2026B〕</td>
       <td>0.0777 ± 0.0678〔K2/S42B/S2026B〕</td>
       <td>0.0667 ± 0.0719〔K2/S42B/S2026B〕</td>
     </tr>
@@ -929,17 +950,20 @@ CVAE 对比同为五响应通道的 A0，三种子平均 AP 从 0.8488 降到 0.
       <td>0.5129 ± 0.0051〔K2/S42B/S2026B〕</td>
       <td>0.4421 ± 0.0495〔K2/S42B/S2026B〕</td>
       <td>0.0366 ± 0.0073〔K2/S42B/S2026B〕</td>
+      <td>0.0304 ± 0.0105〔K2/S42B/S2026B〕</td>
       <td>0.0676 ± 0.0131〔K2/S42B/S2026B〕</td>
       <td>0.0572 ± 0.0004〔K2/S42B/S2026B〕</td>
       <td style="border-left: 2px solid #999;">0.6021 ± 0.0048〔K3/S42C/S2026B〕</td>
       <td>0.5738 ± 0.0070〔K3/S42C/S2026B〕</td>
       <td>0.5680 ± 0.0169〔K3/S42C/S2026B〕</td>
       <td>0.0568 ± 0.0035〔K3/S42C/S2026B〕</td>
+      <td>0.0485 ± 0.0070〔K3/S42C/S2026B〕</td>
       <td>0.1033 ± 0.0060〔K3/S42C/S2026B〕</td>
       <td>0.0537 ± 0.0007〔K3/S42C/S2026B〕</td>
       <td style="border-left: 2px solid #999;">0.4562 ± 0.0256〔K2/S42B/S2026B〕</td>
       <td>0.4619 ± 0.0243〔K2/S42B/S2026B〕</td>
       <td>0.2500 ± 0.2500〔K2/S42B/S2026B〕</td>
+      <td>0.0222 ± 0.0192〔K2/S42B/S2026B〕</td>
       <td>0.0222 ± 0.0192〔K2/S42B/S2026B〕</td>
       <td>0.0404 ± 0.0351〔K2/S42B/S2026B〕</td>
       <td>0.0476 ± 0.0330〔K2/S42B/S2026B〕</td>
@@ -949,18 +973,21 @@ CVAE 对比同为五响应通道的 A0，三种子平均 AP 从 0.8488 降到 0.
       <td><strong>0.8390 ± 0.0362</strong>〔K1/S42A/S2026A〕</td>
       <td>0.8838 ± 0.0118〔K1/S42A/S2026A〕</td>
       <td><strong>0.4024 ± 0.0200</strong>〔K1/S42A/S2026A〕</td>
+      <td>0.3421 ± 0.0279〔K1/S42A/S2026A〕</td>
       <td><strong>0.5527 ± 0.0172</strong>〔K1/S42A/S2026A〕</td>
       <td>0.0665 ± 0.0103〔K1/S42A/S2026A〕</td>
       <td style="border-left: 2px solid #999;">0.6111 ± 0.0034〔K2/S42C/S2026B〕</td>
       <td>0.5580 ± 0.0049〔K2/S42C/S2026B〕</td>
       <td>0.6571 ± 0.0225〔K2/S42C/S2026B〕</td>
       <td>0.0563 ± 0.0091〔K2/S42C/S2026B〕</td>
+      <td>0.0762 ± 0.0051〔K2/S42C/S2026B〕</td>
       <td>0.1036 ± 0.0157〔K2/S42C/S2026B〕</td>
       <td>0.0363 ± 0.0023〔K2/S42C/S2026B〕</td>
       <td style="border-left: 2px solid #999;">0.8237 ± 0.0194〔K1/S42A/S2026A〕</td>
       <td>0.7673 ± 0.0216〔K1/S42A/S2026A〕</td>
       <td>0.8881 ± 0.0433〔K1/S42A/S2026A〕</td>
       <td>0.5889 ± 0.0839〔K1/S42A/S2026A〕</td>
+      <td>0.5667 ± 0.0577〔K1/S42A/S2026A〕</td>
       <td>0.7043 ± 0.0513〔K1/S42A/S2026A〕</td>
       <td>0.0667 ± 0.0330〔K1/S42A/S2026A〕</td>
     </tr>
@@ -969,18 +996,21 @@ CVAE 对比同为五响应通道的 A0，三种子平均 AP 从 0.8488 降到 0.
       <td>0.6521 ± 0.0101〔K1/S42A/S2026A〕</td>
       <td>0.8238 ± 0.0042〔K1/S42A/S2026A〕</td>
       <td>0.2092 ± 0.0115〔K1/S42A/S2026A〕</td>
+      <td>0.1846 ± 0.0072〔K1/S42A/S2026A〕</td>
       <td>0.3335 ± 0.0151〔K1/S42A/S2026A〕</td>
       <td>0.0559 ± 0.0016〔K1/S42A/S2026A〕</td>
       <td style="border-left: 2px solid #999;">0.5569 ± 0.0081〔K2/S42C/S2026B〕</td>
       <td>0.5186 ± 0.0070〔K2/S42C/S2026B〕</td>
       <td>0.5041 ± 0.0446〔K2/S42C/S2026B〕</td>
       <td>0.0275 ± 0.0016〔K2/S42C/S2026B〕</td>
+      <td>0.0464 ± 0.0033〔K2/S42C/S2026B〕</td>
       <td>0.0522 ± 0.0032〔K2/S42C/S2026B〕</td>
       <td><strong>0.0338 ± 0.0040</strong>〔K2/S42C/S2026B〕</td>
       <td style="border-left: 2px solid #999;">0.4858 ± 0.0168〔K2/S42C/S2026B〕</td>
       <td>0.4479 ± 0.0155〔K2/S42C/S2026B〕</td>
       <td>0.7778 ± 0.1925〔K2/S42C/S2026B〕</td>
       <td>0.0556 ± 0.0192〔K2/S42C/S2026B〕</td>
+      <td>0.0778 ± 0.0192〔K2/S42C/S2026B〕</td>
       <td>0.1023 ± 0.0327〔K2/S42C/S2026B〕</td>
       <td><strong>0.0190 ± 0.0165</strong>〔K2/S42C/S2026B〕</td>
     </tr>
@@ -995,8 +1025,8 @@ J0–J4 的参照拟合共用同种子正常训练窗索引。去变量图、去
 
 <table>
   <thead>
-    <tr><th rowspan="2">消融方法</th><th colspan="6">LFP</th><th colspan="6">NCM</th><th colspan="6">Brand1</th></tr>
-    <tr><th style="border-left: 2px solid #999;">AP</th><th>AUROC</th><th>P</th><th>R</th><th>F1</th><th>FPR</th><th style="border-left: 2px solid #999;">AP</th><th>AUROC</th><th>P</th><th>R</th><th>F1</th><th>FPR</th><th style="border-left: 2px solid #999;">AP</th><th>AUROC</th><th>P</th><th>R</th><th>F1</th><th>FPR</th></tr>
+    <tr><th rowspan="2">消融方法</th><th colspan="7">LFP</th><th colspan="7">NCM</th><th colspan="7">Brand1</th></tr>
+    <tr><th style="border-left: 2px solid #999;">AP</th><th>AUROC</th><th>P</th><th>R</th><th>R@5%</th><th>F1</th><th>FPR</th><th style="border-left: 2px solid #999;">AP</th><th>AUROC</th><th>P</th><th>R</th><th>R@5%</th><th>F1</th><th>FPR</th><th style="border-left: 2px solid #999;">AP</th><th>AUROC</th><th>P</th><th>R</th><th>R@5%</th><th>F1</th><th>FPR</th></tr>
   </thead>
   <tbody>
     <tr><th scope="row">A0 + 四维条件 P95（J3，主要候选）</th>
@@ -1004,18 +1034,21 @@ J0–J4 的参照拟合共用同种子正常训练窗索引。去变量图、去
       <td>0.8030 ± 0.0718〔rcr-j3-validation-v1〕</td>
       <td>0.9039 ± 0.0185〔rcr-j3-validation-v1〕</td>
       <td>0.3597 ± 0.0179〔rcr-j3-validation-v1〕</td>
+      <td>0.3713 ± 0.0432〔rcr-j3-validation-v1〕</td>
       <td>0.5145 ± 0.0207〔rcr-j3-validation-v1〕</td>
       <td>0.0477 ± 0.0084〔rcr-j3-validation-v1〕</td>
       <td style="border-left: 2px solid #999;">0.8555 ± 0.0213〔rcr-j3-validation-v1〕</td>
       <td>0.7988 ± 0.0294〔rcr-j3-validation-v1〕</td>
       <td>0.9171 ± 0.0051〔rcr-j3-validation-v1〕</td>
       <td>0.5120 ± 0.0454〔rcr-j3-validation-v1〕</td>
+      <td>0.4907 ± 0.0440〔rcr-j3-validation-v1〕</td>
       <td><strong>0.6564 ± 0.0378</strong>〔rcr-j3-validation-v1〕</td>
       <td>0.0575 ± 0.0034〔rcr-j3-validation-v1〕</td>
       <td style="border-left: 2px solid #999;">0.8482 ± 0.0128〔rcr-j3-validation-v1〕</td>
       <td>0.7787 ± 0.0305〔rcr-j3-validation-v1〕</td>
       <td>0.8653 ± 0.0758〔rcr-j3-validation-v1〕</td>
       <td>0.6778 ± 0.0192〔rcr-j3-validation-v1〕</td>
+      <td>0.6333 ± 0.0000〔rcr-j3-validation-v1〕</td>
       <td><strong>0.7584 ± 0.0187</strong>〔rcr-j3-validation-v1〕</td>
       <td>0.0952 ± 0.0660〔rcr-j3-validation-v1〕</td>
     </tr>
@@ -1024,18 +1057,21 @@ J0–J4 的参照拟合共用同种子正常训练窗索引。去变量图、去
       <td>0.7874 ± 0.0563〔K2/S42B/S2026B〕</td>
       <td>0.8914 ± 0.0117〔K2/S42B/S2026B〕</td>
       <td>0.3162 ± 0.0215〔K2/S42B/S2026B〕</td>
+      <td>0.3244 ± 0.0182〔K2/S42B/S2026B〕</td>
       <td>0.4665 ± 0.0226〔K2/S42B/S2026B〕</td>
       <td>0.0484 ± 0.0076〔K2/S42B/S2026B〕</td>
       <td style="border-left: 2px solid #999;">0.8492 ± 0.0217〔K2/S42B/S2026B〕</td>
       <td>0.7911 ± 0.0300〔K2/S42B/S2026B〕</td>
       <td><strong>0.9206 ± 0.0035</strong>〔K2/S42B/S2026B〕</td>
       <td>0.4894 ± 0.0507〔K2/S42B/S2026B〕</td>
+      <td>0.4797 ± 0.0385〔K2/S42B/S2026B〕</td>
       <td>0.6381 ± 0.0433〔K2/S42B/S2026B〕</td>
       <td>0.0524 ± 0.0033〔K2/S42B/S2026B〕</td>
       <td style="border-left: 2px solid #999;"><strong>0.8512 ± 0.0080</strong>〔K1/S42A/S2026A〕</td>
       <td><strong>0.7921 ± 0.0093</strong>〔K1/S42A/S2026A〕</td>
       <td><strong>0.8843 ± 0.0597</strong>〔K1/S42A/S2026A〕</td>
       <td>0.6556 ± 0.0192〔K1/S42A/S2026A〕</td>
+      <td>0.6444 ± 0.0192〔K1/S42A/S2026A〕</td>
       <td>0.7518 ± 0.0100〔K1/S42A/S2026A〕</td>
       <td><strong>0.0762 ± 0.0436</strong>〔K1/S42A/S2026A〕</td>
     </tr>
@@ -1044,17 +1080,20 @@ J0–J4 的参照拟合共用同种子正常训练窗索引。去变量图、去
       <td><strong>0.8110 ± 0.0050</strong>〔K2/S42B/S2026B〕</td>
       <td>0.8954 ± 0.0076〔K2/S42B/S2026B〕</td>
       <td>0.3293 ± 0.0293〔K2/S42B/S2026B〕</td>
+      <td>0.3360 ± 0.0222〔K2/S42B/S2026B〕</td>
       <td>0.4810 ± 0.0310〔K2/S42B/S2026B〕</td>
       <td>0.0482 ± 0.0057〔K2/S42B/S2026B〕</td>
       <td style="border-left: 2px solid #999;">0.8494 ± 0.0173〔K2/S42B/S2026B〕</td>
       <td>0.7902 ± 0.0253〔K2/S42B/S2026B〕</td>
       <td>0.9202 ± 0.0046〔K2/S42B/S2026B〕</td>
       <td>0.4754 ± 0.0374〔K2/S42B/S2026B〕</td>
+      <td>0.4738 ± 0.0249〔K2/S42B/S2026B〕</td>
       <td>0.6263 ± 0.0311〔K2/S42B/S2026B〕</td>
       <td><strong>0.0515 ± 0.0070</strong>〔K2/S42B/S2026B〕</td>
       <td style="border-left: 2px solid #999;">0.8492 ± 0.0098〔K1/S42A/S2026A〕</td>
       <td>0.7902 ± 0.0130〔K1/S42A/S2026A〕</td>
       <td>0.8814 ± 0.0591〔K1/S42A/S2026A〕</td>
+      <td>0.6333 ± 0.0333〔K1/S42A/S2026A〕</td>
       <td>0.6333 ± 0.0333〔K1/S42A/S2026A〕</td>
       <td>0.7354 ± 0.0050〔K1/S42A/S2026A〕</td>
       <td><strong>0.0762 ± 0.0436</strong>〔K1/S42A/S2026A〕</td>
@@ -1064,18 +1103,21 @@ J0–J4 的参照拟合共用同种子正常训练窗索引。去变量图、去
       <td>0.7879 ± 0.0570〔battery-condition-reference-ablation-v1〕</td>
       <td>0.8920 ± 0.0106〔battery-condition-reference-ablation-v1〕</td>
       <td>0.3184 ± 0.0189〔battery-condition-reference-ablation-v1〕</td>
+      <td>0.3264 ± 0.0153〔battery-condition-reference-ablation-v1〕</td>
       <td>0.4690 ± 0.0198〔battery-condition-reference-ablation-v1〕</td>
       <td>0.0484 ± 0.0069〔battery-condition-reference-ablation-v1〕</td>
       <td style="border-left: 2px solid #999;">0.8492 ± 0.0217〔battery-condition-reference-ablation-v1〕</td>
       <td>0.7911 ± 0.0300〔battery-condition-reference-ablation-v1〕</td>
       <td>0.9197 ± 0.0040〔battery-condition-reference-ablation-v1〕</td>
       <td>0.4901 ± 0.0504〔battery-condition-reference-ablation-v1〕</td>
+      <td>0.4790 ± 0.0393〔battery-condition-reference-ablation-v1〕</td>
       <td>0.6386 ± 0.0433〔battery-condition-reference-ablation-v1〕</td>
       <td>0.0531 ± 0.0027〔battery-condition-reference-ablation-v1〕</td>
       <td style="border-left: 2px solid #999;">0.8462 ± 0.0056〔battery-condition-reference-ablation-v1〕</td>
       <td>0.7775 ± 0.0104〔battery-condition-reference-ablation-v1〕</td>
       <td>0.8240 ± 0.0508〔battery-condition-reference-ablation-v1〕</td>
       <td>0.6667 ± 0.0000〔battery-condition-reference-ablation-v1〕</td>
+      <td>0.6333 ± 0.0000〔battery-condition-reference-ablation-v1〕</td>
       <td>0.7366 ± 0.0205〔battery-condition-reference-ablation-v1〕</td>
       <td>0.1238 ± 0.0436〔battery-condition-reference-ablation-v1〕</td>
     </tr>
@@ -1084,18 +1126,21 @@ J0–J4 的参照拟合共用同种子正常训练窗索引。去变量图、去
       <td>0.8042 ± 0.0613〔battery-condition-reference-ablation-v1〕</td>
       <td>0.8928 ± 0.0134〔battery-condition-reference-ablation-v1〕</td>
       <td>0.3322 ± 0.0134〔battery-condition-reference-ablation-v1〕</td>
+      <td>0.3359 ± 0.0125〔battery-condition-reference-ablation-v1〕</td>
       <td>0.4840 ± 0.0140〔battery-condition-reference-ablation-v1〕</td>
       <td>0.0501 ± 0.0076〔battery-condition-reference-ablation-v1〕</td>
       <td style="border-left: 2px solid #999;">0.8522 ± 0.0219〔battery-condition-reference-ablation-v1〕</td>
       <td>0.7942 ± 0.0302〔battery-condition-reference-ablation-v1〕</td>
       <td>0.9170 ± 0.0030〔battery-condition-reference-ablation-v1〕</td>
       <td>0.4990 ± 0.0536〔battery-condition-reference-ablation-v1〕</td>
+      <td>0.4862 ± 0.0468〔battery-condition-reference-ablation-v1〕</td>
       <td>0.6451 ± 0.0437〔battery-condition-reference-ablation-v1〕</td>
       <td>0.0564 ± 0.0081〔battery-condition-reference-ablation-v1〕</td>
       <td style="border-left: 2px solid #999;">0.8507 ± 0.0165〔battery-condition-reference-ablation-v1〕</td>
       <td>0.7854 ± 0.0317〔battery-condition-reference-ablation-v1〕</td>
       <td>0.7798 ± 0.0844〔battery-condition-reference-ablation-v1〕</td>
       <td><strong>0.6889 ± 0.0192</strong>〔battery-condition-reference-ablation-v1〕</td>
+      <td><strong>0.6556 ± 0.0192</strong>〔battery-condition-reference-ablation-v1〕</td>
       <td>0.7305 ± 0.0444〔battery-condition-reference-ablation-v1〕</td>
       <td>0.1714 ± 0.0756〔battery-condition-reference-ablation-v1〕</td>
     </tr>
@@ -1104,18 +1149,21 @@ J0–J4 的参照拟合共用同种子正常训练窗索引。去变量图、去
       <td>0.7945 ± 0.0637〔battery-condition-reference-ablation-v1〕</td>
       <td>0.8928 ± 0.0108〔battery-condition-reference-ablation-v1〕</td>
       <td>0.3150 ± 0.0214〔battery-condition-reference-ablation-v1〕</td>
+      <td>0.3219 ± 0.0104〔battery-condition-reference-ablation-v1〕</td>
       <td>0.4654 ± 0.0227〔battery-condition-reference-ablation-v1〕</td>
       <td>0.0475 ± 0.0077〔battery-condition-reference-ablation-v1〕</td>
       <td style="border-left: 2px solid #999;">0.8496 ± 0.0207〔battery-condition-reference-ablation-v1〕</td>
       <td>0.7906 ± 0.0288〔battery-condition-reference-ablation-v1〕</td>
       <td>0.9158 ± 0.0042〔battery-condition-reference-ablation-v1〕</td>
       <td>0.4996 ± 0.0426〔battery-condition-reference-ablation-v1〕</td>
+      <td>0.4839 ± 0.0400〔battery-condition-reference-ablation-v1〕</td>
       <td>0.6458 ± 0.0362〔battery-condition-reference-ablation-v1〕</td>
       <td>0.0570 ± 0.0024〔battery-condition-reference-ablation-v1〕</td>
       <td style="border-left: 2px solid #999;">0.8498 ± 0.0154〔battery-condition-reference-ablation-v1〕</td>
       <td>0.7816 ± 0.0346〔battery-condition-reference-ablation-v1〕</td>
       <td>0.8479 ± 0.0703〔battery-condition-reference-ablation-v1〕</td>
       <td>0.6556 ± 0.0192〔battery-condition-reference-ablation-v1〕</td>
+      <td>0.6333 ± 0.0000〔battery-condition-reference-ablation-v1〕</td>
       <td>0.7380 ± 0.0211〔battery-condition-reference-ablation-v1〕</td>
       <td>0.1048 ± 0.0595〔battery-condition-reference-ablation-v1〕</td>
     </tr>
@@ -1124,17 +1172,20 @@ J0–J4 的参照拟合共用同种子正常训练窗索引。去变量图、去
       <td>0.8054 ± 0.0772〔battery-condition-reference-ablation-v1〕</td>
       <td><strong>0.9075 ± 0.0125</strong>〔battery-condition-reference-ablation-v1〕</td>
       <td>0.3641 ± 0.0378〔battery-condition-reference-ablation-v1〕</td>
+      <td><strong>0.3829 ± 0.0479</strong>〔battery-condition-reference-ablation-v1〕</td>
       <td>0.5191 ± 0.0406〔battery-condition-reference-ablation-v1〕</td>
       <td><strong>0.0461 ± 0.0025</strong>〔battery-condition-reference-ablation-v1〕</td>
       <td style="border-left: 2px solid #999;"><strong>0.8585 ± 0.0210</strong>〔battery-condition-reference-ablation-v1〕</td>
       <td><strong>0.8036 ± 0.0283</strong>〔battery-condition-reference-ablation-v1〕</td>
       <td>0.9199 ± 0.0046〔battery-condition-reference-ablation-v1〕</td>
       <td>0.5104 ± 0.0434〔battery-condition-reference-ablation-v1〕</td>
+      <td><strong>0.5013 ± 0.0372</strong>〔battery-condition-reference-ablation-v1〕</td>
       <td>0.6557 ± 0.0343〔battery-condition-reference-ablation-v1〕</td>
       <td>0.0555 ± 0.0079〔battery-condition-reference-ablation-v1〕</td>
       <td style="border-left: 2px solid #999;">0.8082 ± 0.0065〔battery-condition-reference-ablation-v1〕</td>
       <td>0.7362 ± 0.0176〔battery-condition-reference-ablation-v1〕</td>
       <td>0.8593 ± 0.0756〔battery-condition-reference-ablation-v1〕</td>
+      <td>0.5333 ± 0.0333〔battery-condition-reference-ablation-v1〕</td>
       <td>0.5333 ± 0.0333〔battery-condition-reference-ablation-v1〕</td>
       <td>0.6578 ± 0.0444〔battery-condition-reference-ablation-v1〕</td>
       <td><strong>0.0762 ± 0.0436</strong>〔battery-condition-reference-ablation-v1〕</td>
@@ -1144,18 +1195,21 @@ J0–J4 的参照拟合共用同种子正常训练窗索引。去变量图、去
       <td>0.7874 ± 0.0586〔rcr-j3-validation-v1〕</td>
       <td>0.9050 ± 0.0159〔rcr-j3-validation-v1〕</td>
       <td><strong>0.3737 ± 0.0495</strong>〔rcr-j3-validation-v1〕</td>
+      <td>0.3725 ± 0.0417〔rcr-j3-validation-v1〕</td>
       <td><strong>0.5277 ± 0.0494</strong>〔rcr-j3-validation-v1〕</td>
       <td>0.0490 ± 0.0091〔rcr-j3-validation-v1〕</td>
       <td style="border-left: 2px solid #999;">0.8547 ± 0.0215〔rcr-j3-validation-v1〕</td>
       <td>0.7980 ± 0.0297〔rcr-j3-validation-v1〕</td>
       <td>0.9158 ± 0.0029〔rcr-j3-validation-v1〕</td>
       <td><strong>0.5123 ± 0.0459</strong>〔rcr-j3-validation-v1〕</td>
+      <td>0.4868 ± 0.0427〔rcr-j3-validation-v1〕</td>
       <td>0.6563 ± 0.0376〔rcr-j3-validation-v1〕</td>
       <td>0.0586 ± 0.0041〔rcr-j3-validation-v1〕</td>
       <td style="border-left: 2px solid #999;">0.8482 ± 0.0128〔rcr-j3-validation-v1〕</td>
       <td>0.7787 ± 0.0305〔rcr-j3-validation-v1〕</td>
       <td>0.8653 ± 0.0758〔rcr-j3-validation-v1〕</td>
       <td>0.6778 ± 0.0192〔rcr-j3-validation-v1〕</td>
+      <td>0.6333 ± 0.0000〔rcr-j3-validation-v1〕</td>
       <td><strong>0.7584 ± 0.0187</strong>〔rcr-j3-validation-v1〕</td>
       <td>0.0952 ± 0.0660〔rcr-j3-validation-v1〕</td>
     </tr>
@@ -1164,18 +1218,21 @@ J0–J4 的参照拟合共用同种子正常训练窗索引。去变量图、去
       <td>0.7376 ± 0.0981〔rcr-j3-validation-v1〕</td>
       <td>0.8936 ± 0.0085〔rcr-j3-validation-v1〕</td>
       <td>0.3238 ± 0.0122〔rcr-j3-validation-v1〕</td>
+      <td>0.3315 ± 0.0112〔rcr-j3-validation-v1〕</td>
       <td>0.4752 ± 0.0123〔rcr-j3-validation-v1〕</td>
       <td>0.0484 ± 0.0057〔rcr-j3-validation-v1〕</td>
       <td style="border-left: 2px solid #999;">0.8567 ± 0.0191〔rcr-j3-validation-v1〕</td>
       <td>0.7941 ± 0.0205〔rcr-j3-validation-v1〕</td>
       <td>0.9192 ± 0.0082〔rcr-j3-validation-v1〕</td>
       <td>0.4925 ± 0.0697〔rcr-j3-validation-v1〕</td>
+      <td>0.4848 ± 0.0582〔rcr-j3-validation-v1〕</td>
       <td>0.6394 ± 0.0607〔rcr-j3-validation-v1〕</td>
       <td>0.0537 ± 0.0076〔rcr-j3-validation-v1〕</td>
       <td style="border-left: 2px solid #999;">0.8405 ± 0.0131〔rcr-j3-validation-v1〕</td>
       <td>0.7749 ± 0.0279〔rcr-j3-validation-v1〕</td>
       <td>0.7749 ± 0.0831〔rcr-j3-validation-v1〕</td>
       <td>0.6667 ± 0.0000〔rcr-j3-validation-v1〕</td>
+      <td>0.6444 ± 0.0192〔rcr-j3-validation-v1〕</td>
       <td>0.7154 ± 0.0346〔rcr-j3-validation-v1〕</td>
       <td>0.1714 ± 0.0756〔rcr-j3-validation-v1〕</td>
     </tr>
@@ -1184,18 +1241,21 @@ J0–J4 的参照拟合共用同种子正常训练窗索引。去变量图、去
       <td>0.7555 ± 0.0739〔rcr-j3-validation-v1〕</td>
       <td>0.8809 ± 0.0314〔rcr-j3-validation-v1〕</td>
       <td>0.3034 ± 0.0139〔rcr-j3-validation-v1〕</td>
+      <td>0.2907 ± 0.0387〔rcr-j3-validation-v1〕</td>
       <td>0.4511 ± 0.0138〔rcr-j3-validation-v1〕</td>
       <td>0.0519 ± 0.0162〔rcr-j3-validation-v1〕</td>
       <td style="border-left: 2px solid #999;">0.7527 ± 0.0642〔rcr-j3-validation-v1〕</td>
       <td>0.7096 ± 0.0509〔rcr-j3-validation-v1〕</td>
       <td>0.8342 ± 0.0475〔rcr-j3-validation-v1〕</td>
       <td>0.2532 ± 0.1482〔rcr-j3-validation-v1〕</td>
+      <td>0.2124 ± 0.1390〔rcr-j3-validation-v1〕</td>
       <td>0.3754 ± 0.1800〔rcr-j3-validation-v1〕</td>
       <td>0.0559 ± 0.0188〔rcr-j3-validation-v1〕</td>
       <td style="border-left: 2px solid #999;">0.6461 ± 0.0976〔rcr-j3-validation-v1〕</td>
       <td>0.5841 ± 0.0855〔rcr-j3-validation-v1〕</td>
       <td>0.6575 ± 0.0535〔rcr-j3-validation-v1〕</td>
       <td>0.3667 ± 0.2517〔rcr-j3-validation-v1〕</td>
+      <td>0.2111 ± 0.1171〔rcr-j3-validation-v1〕</td>
       <td>0.4379 ± 0.2385〔rcr-j3-validation-v1〕</td>
       <td>0.1524 ± 0.1003〔rcr-j3-validation-v1〕</td>
     </tr>
@@ -1204,6 +1264,61 @@ J0–J4 的参照拟合共用同种子正常训练窗索引。去变量图、去
 
 J3 相比固定原始高分窗口，在 LFP、NCM 分别提高 0.0096、0.0008 AP。Brand1 每片段一窗，因此窗口重选对照数值一致。完整骨干相比去时序编码的 AP 在三个数据集均有增益，变量图的明确 AP 增益集中于 LFP。八维 J4 相比 J3 在 NCM 提高 0.0030 AP，Brand1 下降 0.0400。
 
-在独立的 Recall@FPR≤5% 诊断中，J3 相比 A0 在 LFP、NCM 分别提高 4.69、1.10 个百分点，Brand1 的差值为 −1.11 个百分点，配对区间含零。两表的报警召回 R 仍由正常验证 P95 计算。
+J3 的 R@5% 在 LFP、NCM 上比 A0 分别提高 4.69、1.10 个百分点。Brand1 的差值为 −1.11 个百分点，配对区间含零。补录共复算 153 个去重后的方法、数据集与种子组合，其中 STR-CAS 与七种外部模型占 72 个。[逐种子 R@5% 核验结果](../../../runs/internal/rcr-j3-r-at-5-20261211/r_at_5_per_seed.csv)
 
 [正式基线逐种子结果](../../../runs/kaggle_downloads/battery_multiseed_20261115/verified_results.csv) · [J3 对比、结构与重选](../../../runs/internal/rcr-j3-validation-v1/REPORT.md) · [J3 配对区间](../../../runs/internal/rcr-j3-validation-v1/paired.csv) · [工况输入消融](../../../runs/internal/battery-condition-reference-ablation-v1/REPORT.md) · [Brand1 八维退化归因](../../../runs/internal/brand1-j4-reference-attribution-v1/REPORT.md)
+
+## STR-CAS 参数敏感性
+
+条件参照分位数已完成三个数据集、三个种子、五个取值的全部 45 个单元。实验复用冻结的 STR-CAS 骨干和逐窗误差，在每个数据集的同一批 20,000 个正常训练窗口上拟合四维电流条件参照。报警阈值均取各方法的正常验证集 P95。表中 AP、AUROC 和低误报召回为 seed 3407、42、2026 的均值 ± 样本标准差。正常验证覆盖率按窗口统计，取三种子均值。九组 P95 对照与正式 J3 指标一致。
+
+| 数据集 | 条件参照 | AP | AUROC | Recall@FPR≤5%（%） | 正常验证覆盖率 |
+| --- | --- | ---: | ---: | ---: | ---: |
+| LFP | P85 | 0.8481 ± 0.0337 | 0.8062 ± 0.0682 | 36.51 ± 2.40 | 85.50% |
+| LFP | P90 | 0.8475 ± 0.0339 | 0.8053 ± 0.0690 | 36.54 ± 3.78 | 90.71% |
+| LFP | **P95（默认）** | 0.8465 ± 0.0350 | 0.8030 ± 0.0718 | 37.13 ± 4.32 | 95.35% |
+| LFP | P97.5 | 0.8460 ± 0.0361 | 0.8009 ± 0.0739 | 37.72 ± 4.19 | 97.71% |
+| LFP | P99 | 0.8473 ± 0.0371 | 0.8002 ± 0.0758 | 39.67 ± 1.94 | 99.08% |
+| NCM | P85 | 0.8560 ± 0.0216 | 0.7993 ± 0.0295 | 49.33 ± 3.94 | 86.21% |
+| NCM | P90 | 0.8555 ± 0.0220 | 0.7989 ± 0.0300 | 49.17 ± 4.16 | 90.85% |
+| NCM | **P95（默认）** | 0.8555 ± 0.0213 | 0.7988 ± 0.0294 | 49.07 ± 4.40 | 96.00% |
+| NCM | P97.5 | 0.8546 ± 0.0210 | 0.7976 ± 0.0289 | 49.37 ± 4.09 | 98.26% |
+| NCM | P99 | 0.8551 ± 0.0201 | 0.7985 ± 0.0279 | 48.96 ± 4.67 | 99.37% |
+| Brand1 | P85 | 0.8496 ± 0.0149 | 0.7806 ± 0.0337 | 63.33 ± 0.00 | 84.47% |
+| Brand1 | P90 | 0.8494 ± 0.0142 | 0.7800 ± 0.0325 | 63.33 ± 0.00 | 89.74% |
+| Brand1 | **P95（默认）** | 0.8482 ± 0.0128 | 0.7787 ± 0.0305 | 63.33 ± 0.00 | 95.05% |
+| Brand1 | P97.5 | 0.8471 ± 0.0138 | 0.7768 ± 0.0312 | 62.22 ± 1.92 | 97.60% |
+| Brand1 | P99 | 0.8464 ± 0.0118 | 0.7765 ± 0.0285 | 62.22 ± 1.92 | 99.20% |
+
+在 P85 至 P99 的范围内，LFP、NCM、Brand1 的三种子平均 AP 极差分别约为 0.0021、0.0014、0.0032。LFP 的低误报召回由 P85 的 36.51% 升至 P99 的 39.67%，NCM 各取值介于 48.96% 与 49.37% 之间，Brand1 在 P97.5 和 P99 降至 62.22%。预先确定的默认 P95 在三个数据集上的正常验证窗口覆盖率为 95.05%～96.00%。
+
+<!-- STR-CAS structural sensitivity start -->
+变量图嵌入维度与时序编码层数均已完成。两项各保留原 Kaggle 任务的 2 个已核验单元，并复用同一正式协议补齐 16 个单元。表中指标为三个种子的均值 ± 样本标准差，默认结构取自同批分位数实验的 P95 对照。
+
+| 结构参数 | 数据集 | 取值 | AP | AUROC | Recall@FPR≤5%（%） |
+| --- | --- | --- | ---: | ---: | ---: |
+| 变量图嵌入维度 | LFP | 2 | 0.8715 ± 0.0123 | 0.8457 ± 0.0247 | 38.19 ± 1.68 |
+| 变量图嵌入维度 | LFP | 4 | 0.8620 ± 0.0139 | 0.8300 ± 0.0243 | 38.58 ± 0.80 |
+| 变量图嵌入维度 | LFP | **8（默认）** | 0.8465 ± 0.0350 | 0.8030 ± 0.0718 | 37.13 ± 4.32 |
+| 变量图嵌入维度 | NCM | 2 | 0.8637 ± 0.0064 | 0.7976 ± 0.0123 | 52.25 ± 1.23 |
+| 变量图嵌入维度 | NCM | 4 | 0.8474 ± 0.0192 | 0.7807 ± 0.0262 | 48.06 ± 4.88 |
+| 变量图嵌入维度 | NCM | **8（默认）** | 0.8555 ± 0.0213 | 0.7988 ± 0.0294 | 49.07 ± 4.40 |
+| 变量图嵌入维度 | Brand1 | 2 | 0.8358 ± 0.0144 | 0.7657 ± 0.0387 | 62.22 ± 3.85 |
+| 变量图嵌入维度 | Brand1 | 4 | 0.8090 ± 0.0295 | 0.7394 ± 0.0329 | 56.67 ± 11.55 |
+| 变量图嵌入维度 | Brand1 | **8（默认）** | 0.8482 ± 0.0128 | 0.7787 ± 0.0305 | 63.33 ± 0.00 |
+| 时序编码层数 | LFP | 1 | 0.7971 ± 0.0400 | 0.7215 ± 0.0858 | 32.95 ± 2.06 |
+| 时序编码层数 | LFP | **2（默认）** | 0.8465 ± 0.0350 | 0.8030 ± 0.0718 | 37.13 ± 4.32 |
+| 时序编码层数 | LFP | 3 | 0.8545 ± 0.0365 | 0.8350 ± 0.0460 | 35.16 ± 4.52 |
+| 时序编码层数 | NCM | 1 | 0.8576 ± 0.0155 | 0.7959 ± 0.0179 | 48.52 ± 4.62 |
+| 时序编码层数 | NCM | **2（默认）** | 0.8555 ± 0.0213 | 0.7988 ± 0.0294 | 49.07 ± 4.40 |
+| 时序编码层数 | NCM | 3 | 0.8624 ± 0.0205 | 0.7981 ± 0.0315 | 51.89 ± 4.16 |
+| 时序编码层数 | Brand1 | 1 | 0.8303 ± 0.0128 | 0.7629 ± 0.0141 | 60.00 ± 3.33 |
+| 时序编码层数 | Brand1 | **2（默认）** | 0.8482 ± 0.0128 | 0.7787 ± 0.0305 | 63.33 ± 0.00 |
+| 时序编码层数 | Brand1 | 3 | 0.8467 ± 0.0050 | 0.7848 ± 0.0010 | 63.33 ± 3.33 |
+
+[全部逐种子结果](../../../runs/internal/str-cas-sensitivity-20261209/verified_sensitivity_complete.csv) · [Graph 补跑核验](../../../runs/kaggle_downloads/str_cas_sensitivity_20261209/graph_retry_v1_sv380246434/verified.json) · [Temporal 补跑核验](../../../runs/kaggle_downloads/str_cas_sensitivity_20261209/temporal_retry_v1_sv380246548/verified.json)
+<!-- STR-CAS structural sensitivity end -->
+
+图嵌入维度从 8 降至 2 时，LFP 和 NCM 的平均 AP 分别提高 0.0250 和 0.0082，Brand1 下降 0.0124。时序编码从 2 层增至 3 层时，LFP 的平均 AP 提高 0.0080，低误报召回下降 1.97 个百分点。NCM 的两个指标分别提高 0.0069 和 2.82 个百分点，Brand1 的低误报召回均值持平。结构参数的收益随数据集和评价指标变化，表中保留预先设定的默认配置作为参照。
+
+[分位数方案](../../../configs/internal/str-cas-sensitivity-20261209/quantile.json) · [逐种子核验结果](../../../runs/internal/str-cas-sensitivity-20261209/verified_sensitivity.csv) · [Graph 回收核验](../../../runs/kaggle_downloads/str_cas_sensitivity_20261209/graph_v1_sv380115987/recovery.json) · [Temporal 回收核验](../../../runs/kaggle_downloads/str_cas_sensitivity_20261209/temporal_v1_sv380116062/recovery.json)
