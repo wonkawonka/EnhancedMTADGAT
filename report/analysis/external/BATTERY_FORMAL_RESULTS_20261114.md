@@ -791,7 +791,7 @@ CVAE 对比同为五响应通道的 A0，三种子平均 AP 从 0.8488 降到 0.
       <td>0.3597 ± 0.0179〔rcr-j3-validation-v1〕</td>
       <td><strong>0.3713 ± 0.0432</strong>〔rcr-j3-validation-v1〕</td>
       <td>0.5145 ± 0.0207〔rcr-j3-validation-v1〕</td>
-      <td><strong>0.0477 ± 0.0084</strong>〔rcr-j3-validation-v1〕</td>
+      <td>0.0477 ± 0.0084〔rcr-j3-validation-v1〕</td>
       <td style="border-left: 2px solid #999;"><strong>0.8555 ± 0.0213</strong>〔rcr-j3-validation-v1〕</td>
       <td><strong>0.7988 ± 0.0294</strong>〔rcr-j3-validation-v1〕</td>
       <td>0.9171 ± 0.0051〔rcr-j3-validation-v1〕</td>
@@ -1014,10 +1014,108 @@ CVAE 对比同为五响应通道的 A0，三种子平均 AP 从 0.8488 降到 0.
       <td>0.1023 ± 0.0327〔K2/S42C/S2026B〕</td>
       <td><strong>0.0190 ± 0.0165</strong>〔K2/S42C/S2026B〕</td>
     </tr>
+    <tr><th scope="row">AxonAD</th>
+      <td style="border-left: 2px solid #999;">0.5997 ± 0.0623〔AX3407/AX42/AX2026〕</td>
+      <td>0.5437 ± 0.0526〔AX3407/AX42/AX2026〕</td>
+      <td>0.6688 ± 0.1047〔AX3407/AX42/AX2026〕</td>
+      <td>0.0716 ± 0.0586〔AX3407/AX42/AX2026〕</td>
+      <td>0.0843 ± 0.0503〔AX3407/AX42/AX2026〕</td>
+      <td>0.1263 ± 0.0956〔AX3407/AX42/AX2026〕</td>
+      <td><strong>0.0358 ± 0.0095</strong>〔AX3407/AX42/AX2026〕</td>
+      <td style="border-left: 2px solid #999;">0.8295 ± 0.0177〔AX3407/AX42/AX2026〕</td>
+      <td>0.7746 ± 0.0206〔AX3407/AX42/AX2026〕</td>
+      <td>0.9108 ± 0.0160〔AX3407/AX42/AX2026〕</td>
+      <td>0.3658 ± 0.0585〔AX3407/AX42/AX2026〕</td>
+      <td>0.3870 ± 0.0659〔AX3407/AX42/AX2026〕</td>
+      <td>0.5204 ± 0.0599〔AX3407/AX42/AX2026〕</td>
+      <td>0.0442 ± 0.0073〔AX3407/AX42/AX2026〕</td>
+      <td style="border-left: 2px solid #999;">0.8065 ± 0.0092〔AX3407/AX42/AX2026〕</td>
+      <td>0.7371 ± 0.0085〔AX3407/AX42/AX2026〕</td>
+      <td>0.7967 ± 0.0956〔AX3407/AX42/AX2026〕</td>
+      <td>0.6111 ± 0.0385〔AX3407/AX42/AX2026〕</td>
+      <td>0.5333 ± 0.0333〔AX3407/AX42/AX2026〕</td>
+      <td>0.6881 ± 0.0192〔AX3407/AX42/AX2026〕</td>
+      <td>0.1429 ± 0.0857〔AX3407/AX42/AX2026〕</td>
+    </tr>
   </tbody>
 </table>
 
 J3 相对同权重 A0 的 AP 在 LFP、NCM 分别提高 0.0185、0.0063，95% 配对车辆区间分别为 [0.0092, 0.0284]、[0.0040, 0.0087]。Brand1 的差值为 −0.0030，区间 [−0.0434, 0.0327]。NCM 的 J3 AP 高于表内正式外部模型和 RCR-Scale。LFP 的 Deep SVDD 与 Brand1 的 A0 Raw-MSE 的 AP 均高于 J3。
+
+AxonAD 采用固定版本的作者实现和 100 点窗口，保留每窗的重构与 JEPA 联合评分。三种子使用同一冻结电池数据与正常训练集拟合的 MinMax，正常验证集确定各次运行的 P95 报警阈值。LFP、NCM 对窗口分数做片段内 Top 5% 聚合，Brand1 每片段取首尾两个窗中的较高分，再对同车片段做 Top 5% 聚合。九个单元的验证与测试对象均按 ID 和标签与 STR-CAS 核对。AX3407、AX42、AX2026 的 Kaggle 脚本版本 ID 依次为 `381667104`、`381857002`、`381857044`。[参数审查](BATTERY_AXONAD_CATCH_PROTOCOL_AUDIT_20261212.md) · [AX3407 核验记录](../../../runs/kaggle_downloads/battery_axonad_catch_20261212/axonad_v1_sv381667104/verified.json) · [AX42 核验记录](../../../runs/kaggle_downloads/battery_axonad_multiseed_20261213/axonad_s42_v1_sv381857002/verified.json) · [AX2026 核验记录](../../../runs/kaggle_downloads/battery_axonad_multiseed_20261213/axonad_s2026_v1_sv381857044/verified.json) · [逐种子指标与分数索引](../../../runs/kaggle_downloads/battery_axonad_multiseed_20261213/formal_comparison_per_seed.csv)
+
+在 LFP 上，AxonAD 的固定阈值误报率为 3.58%，故障召回率为 7.16%。当统一约束测试误报率不超过 5% 时，AxonAD 和 STR-CAS 的召回率分别为 8.43% 和 37.13%。在 NCM 上，AxonAD 与 TranAD 的平均 AP 均约为 0.8295，STR-CAS 为 0.8555，且 R@5% 比 AxonAD 高 10.37 个百分点。Brand1 上，AxonAD 的 AP 为 0.8065，R@5% 为 53.33%，STR-CAS 对应为 0.8482 和 63.33%。
+
+#### CATCH 正式对比进度
+
+CATCH 使用固定版本的作者实现、GECCO 96 点结构和已确认的 3 轮训练预算。下表为已核验的 seed 3407 结果，统计口径与主要候选对比表一致。seed 42 和 2026 已按同一协议提交 Kaggle，三种子汇总待核验后更新。[参数审查](BATTERY_AXONAD_CATCH_PROTOCOL_AUDIT_20261212.md) · [CATCH3407 核验记录（脚本版本 381667132）](../../../runs/kaggle_downloads/battery_axonad_catch_20261212/catch_v1_sv381667132/verified.json) · [CATCH42](https://www.kaggle.com/code/chenmjdaisy/battery-catch-formal-42-20261213) · [CATCH2026](https://www.kaggle.com/code/chenmjdaisy/battery-catch-formal-2026-20261213)
+
+| 数据集 | 种子 | AP | AUROC | P | R | R@5% | F1 | FPR |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| LFP | 3407 | 0.6728 | 0.5463 | 0.8240 | 0.2288 | 0.1951 | 0.3582 | 0.0612 |
+| NCM | 3407 | 0.5442 | 0.4366 | 0.6619 | 0.0490 | 0.0661 | 0.0913 | 0.0312 |
+| Brand1 | 3407 | 0.5226 | 0.5124 | 0.5556 | 0.1667 | 0.0667 | 0.2564 | 0.1143 |
+
+### 3.4.3 ROC 与 PR 曲线分析
+
+为进一步分析不同判别阈值下的异常检测性能，本文选取 Deep SVDD、MTAD-GAT 和 TranAD 三种代表性对比模型，绘制其与 STR-CAS 在三个数据集上的 ROC 与 PR 曲线。ROC 展示完整误报率区间内的召回变化，PR 展示完整召回区间内的精确率变化。结合电池异常检测的误报控制要求，分析重点包括误报率不超过 5% 时的检出表现。
+
+![STR-CAS、Deep SVDD、MTAD-GAT 和 TranAD 在三个数据集上的 ROC 曲线与 PR 曲线](../../figures/str-cas-roc-pr/str-cas-roc-pr.png)
+
+**各模型在不同数据集上的 ROC 曲线与 PR 曲线**　从上至下依次为 LFP、NCM 和 Brand1，左右两列分别为 ROC 和 PR，横轴均覆盖 0–1。曲线在种子 3407、42 和 2026 上按指标坐标作阶梯对齐，再等权平均。LFP 和 NCM 按片段统计，Brand1 按车辆统计。[正文矢量 PDF](../../figures/str-cas-roc-pr/str_cas_roc_pr.pdf) · [八模型完整曲线（附录）](../../figures/str-cas-roc-pr/str_cas_roc_pr_all_models.pdf) · [曲线坐标与种子标准差](../../figures/str-cas-roc-pr/curve_plot_data.csv)
+
+LFP 上，误报率为 0.02 时，STR-CAS 的召回率为 0.263，高于 Deep SVDD 的 0.210。两者的精确率在召回率为 0.50 时接近。召回率增至 0.80 时，Deep SVDD 的精确率为 0.806，高于 STR-CAS 的 0.735。Deep SVDD 在较高召回区间保持精确率的能力，解释了它为何取得更高的 AP。STR-CAS 则在严格的误报预算下检出了更多故障。
+
+NCM 上，STR-CAS 与 TranAD 的低误报 ROC 曲线局部交叉，在误报率为 0.03 时两者召回率接近。误报率增至 0.04 时，二者的召回率分别为 0.465 和 0.433。PR 曲线在较低召回区间同样接近，召回率增至 0.60 时，STR-CAS 的精确率为 0.851，TranAD 为 0.771。STR-CAS 在扩大故障覆盖的过程中表现出更明显的精确率优势。
+
+Brand1 按车辆评价，35 辆正常测试车使误报率的最小非零步长为 1/35，约为 0.0286。零误报时，STR-CAS 的平均召回率为 0.611，Deep SVDD 为 0.544。STR-CAS 在召回率为 0.60 时的平均精确率为 1.000。召回率增至 0.80 时，其精确率降至 0.541，低于 MTAD-GAT 的 0.600。完整 ROC 曲线在更高误报率下存在交叉，正文中的优势主要体现在严格误报控制下的故障检出。[图中工作点数据](../../figures/str-cas-roc-pr/curve_landmarks.csv)
+
+### 3.4.4 不同运行工况下检测性能分析
+
+本节比较 STR-CAS、MTAD-GAT、TranAD 和 Anomaly Transformer 在 LFP、NCM 上的异常分数分布及固定阈值下的检测性能。沿用研究动机中的工况分组，以完整运行片段的平均绝对电流变化率分组。G1、G2、G3 和 G4 分别对应 `[0,0.01)`、`[0.01,0.1)`、`[0.1,1)` 和 `[1,+\infty)` A/s。每个片段对应一个正式异常分数。
+
+**不同工况组的测试样本数量**
+
+| 数据集 | 样本类别 | G1 | G2 | G3 | G4 | 合计 |
+| --- | --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| LFP | 正常样本 | 638 | 76 | 187 | 684 | 1,585 |
+| LFP | 故障样本 | 855 | 86 | 121 | 922 | 1,984 |
+| NCM | 正常样本 | 139 | 428 | 164 | 777 | 1,508 |
+| NCM | 故障样本 | 388 | 346 | 268 | 875 | 1,877 |
+
+[LaTeX 样本数表](../../figures/str-cas-condition/condition_sample_counts.tex)
+
+**异常分数分布对比**
+
+![不同运行工况下各模型的异常分数分布](../../figures/str-cas-condition/str_cas_condition_boxplots.png)
+
+图中使用 seed 3407 的正式异常分数，各面板的橙色虚线为该模型 G1 故障分数的中位数。三个外部模型使用对数纵轴，STR-CAS 使用保留负值的线性纵轴。分数比较在各模型内部进行。[矢量 PDF](../../figures/str-cas-condition/str_cas_condition_boxplots.pdf) · [分组分数统计](../../figures/str-cas-condition/condition_boxplot_statistics.csv)
+
+LFP 上，STR-CAS 在 G2–G4 的正常分数中位数均低于 G1 故障中位数，G4 正常片段超过该参照的比例为 23.98%（164/684），MTAD-GAT 和 AT 分别为 100.00% 和 99.27%。NCM 上，STR-CAS 的对应比例为 0.90%（7/777），MTAD-GAT 为 58.04%，TranAD 和 AT 分别为 1.67% 和 7.46%。STR-CAS 在两个数据集的四个工况组内均保持故障分数中位数高于正常分数中位数，组内 AUROC 在 LFP 为 0.671–0.798，在 NCM 为 0.790–0.938。
+
+**误报率与召回率对比**
+
+![不同运行工况下各模型的误报率与召回率](../../figures/str-cas-condition/str_cas_condition_performance.png)
+
+各模型和种子使用各自归档的正常验证集 P95 报警阈值。各柱为三个种子的均值，误差线为样本标准差。误报率面板的灰色虚线对应正常验证集的名义误报水平 0.05。[矢量 PDF](../../figures/str-cas-condition/str_cas_condition_performance.pdf) · [均值与标准差](../../figures/str-cas-condition/condition_performance_summary.csv) · [逐种子混淆计数与阈值](../../figures/str-cas-condition/condition_per_seed.csv)
+
+LFP 的 G4 中，STR-CAS 的误报率为 4.87%，低于 MTAD-GAT 的 11.60%、TranAD 的 8.58% 和 AT 的 6.63%。其召回率为 36.84%，高于 AT 的 32.21%，低于 MTAD-GAT 和 TranAD 的 45.41% 和 44.72%。LFP 的 G2 仅含 76 个正常片段和 86 个故障片段，STR-CAS 在该组的误报率和召回率跨种子标准差分别为 5.74 和 16.15 个百分点。
+
+NCM 上，STR-CAS 在四个工况组的固定阈值召回率均高于三个对比模型。其中 G4 召回率为 42.06%，TranAD 为 38.17%，两者误报率分别为 5.36% 和 4.68%。G3 的 STR-CAS 召回率为 52.86%，误报率同时达到 10.16%。结合分数组图，STR-CAS 在部分工况缓解了跨工况分数重叠，固定阈值下的误报和召回得失仍随数据集和工况变化。
+
+### 3.4.5 典型运行片段的异常检测结果分析
+
+采用 LFP 的 seed 3407 正式分数和正常验证 P95 报警阈值。G4 正常片段中有 66 例由 MTAD-GAT 误报、由 STR-CAS 正确判别。G1 故障片段中有 275 例由 MTAD-GAT 漏检、由 STR-CAS 检出。在两类案例的 STR-CAS 分数中间两个四分位内配对，要求片段点数相差不超过 2%，再选择分数秩最接近各类中位数的一对。左列为车辆 111 的 `discharge_8`，共 706 点和 117.50 min。右列为车辆 54 的 `charge_10`，共 713 点和 118.67 min，片段标签为高内阻故障。[筛选记录](../../figures/str-cas-case-study/case_provenance.json)
+
+![典型运行片段的监测数据与局部异常分数](../../figures/str-cas-case-study/str_cas_lfp_case_study.png)
+
+四行从上至下分别展示总电流、单体压差、MTAD-GAT 局部分数和 STR-CAS 局部分数。单体压差为同一时刻最高单体电压与最低单体电压之差，两列采用相同纵轴范围。MTAD-GAT 按预测目标时刻对齐，STR-CAS 按重构窗口末端对齐。实心点为片段 Top 5% 聚合使用的局部分数。阴影分别标出约 5 min 内平均绝对电流变化率最大和平均单体压差最大的观测时段。故障标签的粒度为整个运行片段。[矢量 PDF](../../figures/str-cas-case-study/str_cas_lfp_case_study.pdf) · [片段分数、阈值与检测结果](../../figures/str-cas-case-study/case_summary.csv)
+
+G4 正常片段在 27.50–32.33 min 的电流变化最剧烈，MTAD-GAT 的最高局部分数出现在其中的 31.17 min，参与聚合的 31 个分数有 8 个落在该时段。MTAD-GAT 的片段分数为 0.0983，超过其阈值 0.0765。STR-CAS 的片段分数为 −0.2037，低于其阈值 0.7803。
+
+G1 高内阻故障片段的电流约为 −15.2 至 −14.6 A，最高与最低单体电压的差值在该片段内为 27–66 mV。STR-CAS 的 Top 5% 窗口末端集中在 60.50–65.83 min，片段分数为 2.2626，超过其阈值。MTAD-GAT 的片段分数为 0.0267，低于其阈值。最大平均压差出现在 16.67–21.50 min，早于 STR-CAS 的高分窗口。
+
+在同一种子的 G1 中，STR-CAS 仍漏检了 579 个故障片段，其中低容量故障为 232/236。两列时序图用于说明上述两类判别结果，故障类型间的检出差异依据完整组内统计判断。[各类型 G1 计数](../../figures/str-cas-case-study/case_provenance.json)
 
 ### 主要候选消融表
 
@@ -1270,7 +1368,15 @@ J3 的 R@5% 在 LFP、NCM 上比 A0 分别提高 4.69、1.10 个百分点。Bran
 
 ## STR-CAS 参数敏感性
 
-条件参照分位数已完成三个数据集、三个种子、五个取值的全部 45 个单元。实验复用冻结的 STR-CAS 骨干和逐窗误差，在每个数据集的同一批 20,000 个正常训练窗口上拟合四维电流条件参照。报警阈值均取各方法的正常验证集 P95。表中 AP、AUROC 和低误报召回为 seed 3407、42、2026 的均值 ± 样本标准差。正常验证覆盖率按窗口统计，取三种子均值。九组 P95 对照与正式 J3 指标一致。
+条件参照分位数实验复用冻结的 STR-CAS 骨干和逐窗误差，在每个数据集的同一批 20,000 个正常训练窗口上拟合四维电流条件参照。各参照水平的报警阈值均取相应模型在正常验证集上的 P95。首批归档包含 P85、P90、P95、P97.5、P99，后续在同一批训练窗上补齐了 P80 的 9 个单元。九组 P95 对照与正式 J3 指标一致。
+
+![条件分位数水平对异常检测性能的影响](../../figures/str-cas-quantile/str_cas_quantile_sensitivity.png)
+
+**条件分位数水平对异常检测性能的影响**　横轴为条件参照分位数，纵轴为 AP、AUROC 和 Recall@5%。误差棒表示 seed 3407、42、2026 的样本标准差，灰色虚线标出默认 P95。图中展示 P80、P85、P90、P95、P99。五档取值下 LFP 的平均 AP 为 0.8465–0.8494。LFP 的平均 Recall@5% 在 P95 和 P99 下分别为 37.13% 和 39.67%，NCM 的五档结果为 48.96%–49.49%。Brand1 在 P80 至 P95 下均为 63.33%，P99 为 62.22%。[正文矢量图](../../figures/str-cas-quantile/str_cas_quantile_sensitivity.pdf) · [三种子绘图数据](../../figures/str-cas-quantile/sensitivity_plot_data.csv)
+
+辅助拟合图使用 seed 3407 的四维回归系数，固定电流均值、极差和平均相邻绝对变化量为各自的正常训练均值，沿电流标准差绘制二维截面。横轴范围采用各数据集拟合样本中电流标准差的边际 P5–P95。[四维条件分位数截面](../../figures/str-cas-quantile/str_cas_quantile_fit_slice.pdf)
+
+下表保留首批五档的归档结果。检测指标为三种子均值 ± 样本标准差。正常验证覆盖率按窗口统计，取三种子均值。
 
 | 数据集 | 条件参照 | AP | AUROC | Recall@FPR≤5%（%） | 正常验证覆盖率 |
 | --- | --- | ---: | ---: | ---: | ---: |
