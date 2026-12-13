@@ -1046,6 +1046,18 @@ AxonAD 采用固定版本的作者实现和 100 点窗口，保留每窗的重�
 
 在 LFP 上，AxonAD 的固定阈值误报率为 3.58%，故障召回率为 7.16%。当统一约束测试误报率不超过 5% 时，AxonAD 和 STR-CAS 的召回率分别为 8.43% 和 37.13%。在 NCM 上，AxonAD 与 TranAD 的平均 AP 均约为 0.8295，STR-CAS 为 0.8555，且 R@5% 比 AxonAD 高 10.37 个百分点。Brand1 上，AxonAD 的 AP 为 0.8065，R@5% 为 53.33%，STR-CAS 对应为 0.8482 和 63.33%。
 
+#### AxonAD 首轮耗时与峰值显存
+
+九个正式单元均在 Kaggle Tesla T4 上以 FP32 运行，每个单元使用一张卡。第 1 轮计时从训练批次开始，到正常验证和当轮权重保存结束。显存按整个单元采集，涵盖首批检查、训练、验证和评分。allocated 为 PyTorch 实际分配峰值，reserved 为缓存分配器保留峰值，归档只记录整单元峰值。
+
+| 数据集 | 第 1 轮，3407（s） | 第 1 轮，42（s） | 第 1 轮，2026（s） | 三种子均值 ± 样本标准差（s） | 整单元峰值 allocated / reserved（MiB） |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| LFP | 310.45 | 319.65 | 329.69 | 319.93 ± 9.62 | 198.18 / 256.00 |
+| NCM | 75.14 | 73.31 | 76.13 | 74.86 ± 1.43 | 198.18 / 256.00 |
+| Brand1 | 147.86 | 145.46 | 156.69 | 150.00 ± 5.91 | 198.18 / 256.00 |
+
+三种子的显存峰值记录一致。首次提交的 seed 3407 中，LFP、NCM、Brand1 的完整单元耗时依次为 27.24、6.65、11.38 分钟，计时范围为单元首批检查至评分结束。三个数值分别对应独立 GPU 工作进程。[LFP 原始效率记录](../../../runs/kaggle_downloads/battery_axonad_catch_20261212/axonad_v1_sv381667104/cells/LFP_s3407/efficiency.json) · [NCM 原始效率记录](../../../runs/kaggle_downloads/battery_axonad_catch_20261212/axonad_v1_sv381667104/cells/NCM_s3407/efficiency.json) · [Brand1 原始效率记录](../../../runs/kaggle_downloads/battery_axonad_catch_20261212/axonad_v1_sv381667104/cells/Brand1_s3407/efficiency.json)
+
 #### CATCH 正式对比进度
 
 CATCH 使用固定版本的作者实现、GECCO 96 点结构和已确认的 3 轮训练预算。下表为已核验的 seed 3407 结果，统计口径与主要候选对比表一致。seed 42 和 2026 已按同一协议提交 Kaggle，三种子汇总待核验后更新。[参数审查](BATTERY_AXONAD_CATCH_PROTOCOL_AUDIT_20261212.md) · [CATCH3407 核验记录（脚本版本 381667132）](../../../runs/kaggle_downloads/battery_axonad_catch_20261212/catch_v1_sv381667132/verified.json) · [CATCH42](https://www.kaggle.com/code/chenmjdaisy/battery-catch-formal-42-20261213) · [CATCH2026](https://www.kaggle.com/code/chenmjdaisy/battery-catch-formal-2026-20261213)
